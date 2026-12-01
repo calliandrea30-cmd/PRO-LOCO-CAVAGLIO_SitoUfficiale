@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.prolococavaglio.it/sitemap.xml
+Sitemap: https://calliandrea30-cmd.github.io/PRO-LOCO-CAVAGLIO_SitoUfficiale/sitemap.xml

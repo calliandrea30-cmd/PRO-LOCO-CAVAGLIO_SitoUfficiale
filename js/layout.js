@@ -9,13 +9,13 @@
 
   // Configurazione globale
   window.CONFIG_PRO_LOCO = window.CONFIG_PRO_LOCO || {
-    nomeAssociazione: "Pro Loco Cavaglio d'Agogna APS",
+    nomeAssociazione: "Associazione Turistica Pro Loco Cavaglio d'Agogna APS",
     sede: "Via Cavaglietto, 28010 Cavaglio d'Agogna (NO)",
     cf: "91004540034",
     piva: "01501400038",
     email: "proloco.cavaglio@gmail.com",
     instagram: "https://www.instagram.com/proloco_cavaglio/",
-    dominio: "https://www.prolococavaglio.it",
+    dominio: "https://calliandrea30-cmd.github.io/PRO-LOCO-CAVAGLIO_SitoUfficiale",
     meteoLat: 45.6139,
     meteoLon: 8.4872
   };
@@ -73,7 +73,7 @@
           <div class="marquee-track tabular-nums text-xs sm:text-sm font-medium text-white/95">
             <span>📢 <strong>Assemblea Soci:</strong> Martedì 15 Dicembre – 1ª convocazione ore <strong>19:45</strong> | 2ª convocazione ore <strong>21:00</strong></span>
             <span class="text-sun">•</span>
-            <span>🚌 <strong>Gita a Carrù (29 Nov):</strong> Posti esauriti (<strong>SOLD OUT</strong>) – Ritrovo ore 7:45 in Piazza del Peso</span>
+            <span>🎄 <strong>Auguri di Natale (24 Dic):</strong> Vin brulé e auguri dopo la messa della vigilia – Ingresso libero</span>
             <span class="text-sun">•</span>
             <span>🍷 <strong>Nuova Rubrica Mensile:</strong> Scopri la ricetta della Paniscia Novarese e il vino consigliato dalla Sommelier!</span>
             <span class="text-sun">•</span>
@@ -82,7 +82,7 @@
             <!-- Duplicato per ciclo continuo senza scatti -->
             <span class="marquee-duplicate">📢 <strong>Assemblea Soci:</strong> Martedì 15 Dicembre – 1ª convocazione ore <strong>19:45</strong> | 2ª convocazione ore <strong>21:00</strong></span>
             <span class="marquee-duplicate text-sun">•</span>
-            <span class="marquee-duplicate">🚌 <strong>Gita a Carrù (29 Nov):</strong> Posti esauriti (<strong>SOLD OUT</strong>) – Ritrovo ore 7:45 in Piazza del Peso</span>
+            <span class="marquee-duplicate">🎄 <strong>Auguri di Natale (24 Dic):</strong> Vin brulé e auguri dopo la messa della vigilia – Ingresso libero</span>
             <span class="marquee-duplicate text-sun">•</span>
             <span class="marquee-duplicate">🍷 <strong>Nuova Rubrica Mensile:</strong> Scopri la ricetta della Paniscia Novarese e il vino consigliato dalla Sommelier!</span>
             <span class="marquee-duplicate text-sun">•</span>
@@ -115,13 +115,13 @@
     const mobileLinksHtml = PAGINE.map(p => {
       const isActive = p.id === currentId;
       const activeClass = isActive ? "bg-ink text-white font-black" : "text-ink hover:bg-sun/40";
-      return `<a href="${p.file}" class="block w-full text-left px-4 py-2.5 rounded-2xl font-extrabold text-sm uppercase transition ${activeClass}">${p.label}</a>`;
+      return `<a href="${p.file}" class="min-h-[44px] flex items-center w-full text-left px-4 py-2.5 rounded-2xl font-extrabold text-sm uppercase transition ${activeClass}">${p.label}</a>`;
     }).join('');
 
     target.innerHTML = `
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2">
         <!-- Logo Ufficiale Pro Loco Cavaglio d'Agogna APS -->
-        <a href="index.html" class="btn-press flex items-center text-left group focus:outline-none shrink-0" aria-label="Home Pro Loco Cavaglio d'Agogna">
+        <a href="index.html" class="btn-press flex items-center text-left group focus:outline-none shrink-0" aria-label="Home Associazione Turistica Pro Loco Cavaglio d'Agogna APS">
           <div class="w-28 sm:w-36 transition-transform duration-200 group-hover:scale-[1.02]">
             <svg viewBox="0 0 360 135" class="w-full h-auto" aria-hidden="true">
               <path d="M 8 78 Q 48 34 72 22 Q 82 18 85 32 L 94 74 Q 76 42 52 46 Q 28 50 8 78 Z" fill="#18191C"/>
@@ -140,23 +140,23 @@
           ${navLinksHtml}
         </nav>
 
-        <!-- Pulsante Contatti Rapido & Hamburger Mobile (NO WHATSAPP) -->
+        <!-- Pulsante Contatti Rapido & Hamburger Mobile -->
         <div class="flex items-center gap-2 shrink-0">
-          <a href="chi-siamo.html#contatti" class="btn-press hidden sm:inline-flex items-center gap-1.5 bg-white hover:bg-ink hover:text-white text-ink border border-ink/15 font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow-sm transition">
+          <a href="chi-siamo.html#contatti" class="btn-press min-h-[44px] hidden sm:inline-flex items-center gap-1.5 bg-white hover:bg-ink hover:text-white text-ink border border-ink/15 font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow-sm transition">
             <svg class="w-3.5 h-3.5 text-cobalt" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             Contatta
           </a>
-          <button id="mobile-menu-btn" onclick="window.toggleMobileMenu()" class="btn-press xl:hidden p-2.5 rounded-full bg-white border border-ink/15 text-ink hover:bg-sun transition" aria-label="Apri menu di navigazione">
+          <button id="mobile-menu-btn" onclick="window.toggleMobileMenu()" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center xl:hidden p-2.5 rounded-full bg-white border border-ink/15 text-ink hover:bg-sun transition" aria-label="Apri menu di navigazione" aria-expanded="false">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
       </div>
 
       <!-- Menu Mobile Dropdown -->
-      <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-ink/10 px-4 pt-3 pb-5 space-y-1.5 shadow-xl max-h-[82vh] overflow-y-auto">
+      <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-ink/10 px-4 pt-3 pb-5 space-y-2 shadow-xl max-h-[82vh] overflow-y-auto">
         ${mobileLinksHtml}
         <div class="pt-3 border-t border-ink/10">
-          <a href="mailto:proloco.cavaglio@gmail.com" class="block text-center w-full bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs uppercase tracking-wider py-3 rounded-full transition shadow">
+          <a href="mailto:proloco.cavaglio@gmail.com" class="min-h-[44px] flex items-center justify-center text-center w-full bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs uppercase tracking-wider py-3 px-4 rounded-full transition shadow">
             Scrivi a proloco.cavaglio@gmail.com
           </a>
         </div>
@@ -175,64 +175,60 @@
         <!-- Colonna 1: Info Istituzionali APS -->
         <div class="md:col-span-5 space-y-3.5">
           <div class="inline-block bg-white px-4 py-2 rounded-2xl">
-            <span class="font-extrabold text-ink text-base tracking-tight">Pro Loco Cavaglio d'Agogna APS</span>
+            <span class="font-extrabold text-ink text-sm sm:text-base tracking-tight">Associazione Turistica Pro Loco Cavaglio d'Agogna APS</span>
           </div>
           <p class="text-xs sm:text-sm text-white/75 leading-relaxed max-w-md">
-            Associazione di Promozione Sociale (APS) impegnata nella valorizzazione del territorio, della cultura, delle tradizioni contadine ed enogastronomiche di Cavaglio d'Agogna (NO).
+            Associazione Turistica Pro Loco Cavaglio d'Agogna APS (Associazione di Promozione Sociale) impegnata nella valorizzazione del territorio, della cultura, delle tradizioni contadine ed enogastronomiche di Cavaglio d'Agogna (NO).
           </p>
-          <div class="text-xs text-white/80 space-y-1 tabular-nums">
-            <p class="text-sun font-bold">📍 Sede Operativa & Legale: Via Cavaglietto, 28010 Cavaglio d'Agogna (NO)</p>
+          <div class="text-xs text-white/80 space-y-1.5 tabular-nums">
+            <p class="text-sun font-bold">📍 Sede Legale & Operativa: Via Cavaglietto, 28010 Cavaglio d'Agogna (NO)</p>
             <p>Codice Fiscale: <strong class="text-white select-all">91004540034</strong> • Partita IVA: <strong class="text-white select-all">01501400038</strong></p>
           </div>
         </div>
 
         <!-- Colonna 2: Navigazione Rapida -->
         <div class="md:col-span-3 space-y-2 text-xs sm:text-sm">
-          <h4 class="font-extrabold uppercase tracking-wider text-sun">Navigazione</h4>
-          <ul class="space-y-1.5 text-white/80">
-            <li><a href="index.html" class="hover:text-white transition">Home Page</a></li>
-            <li><a href="eventi.html" class="hover:text-white transition tabular-nums">Eventi & Storico 2025–2026</a></li>
-            <li><a href="menu.html" class="hover:text-white transition">Menù Oktoberfest 2026</a></li>
-            <li><a href="rubriche.html" class="hover:text-white transition">Le Rubriche di Cavaglio</a></li>
-            <li><a href="foto.html" class="hover:text-white transition">Archivio Foto & Video</a></li>
-            <li><a href="cavaglio-utile.html" class="hover:text-white transition">Cavaglio Utile</a></li>
-            <li><a href="soci.html" class="hover:text-white transition">Area Soci, Tesseramento & 5×1000</a></li>
-            <li><a href="chi-siamo.html" class="hover:text-white transition">Chi Siamo, Sedi & Contatti</a></li>
+          <h4 class="font-extrabold uppercase tracking-wider text-sun mb-2">Navigazione</h4>
+          <ul class="space-y-0.5 text-white/85">
+            <li><a href="index.html" class="min-h-[44px] flex items-center hover:text-sun transition">Home Page</a></li>
+            <li><a href="eventi.html" class="min-h-[44px] flex items-center hover:text-sun transition tabular-nums">Eventi & Archivio</a></li>
+            <li><a href="menu.html" class="min-h-[44px] flex items-center hover:text-sun transition">Menù & Cucina</a></li>
+            <li><a href="rubriche.html" class="min-h-[44px] flex items-center hover:text-sun transition">Le Rubriche di Cavaglio</a></li>
+            <li><a href="foto.html" class="min-h-[44px] flex items-center hover:text-sun transition">Archivio Foto & Video</a></li>
+            <li><a href="cavaglio-utile.html" class="min-h-[44px] flex items-center hover:text-sun transition">Cavaglio Utile</a></li>
+            <li><a href="soci.html" class="min-h-[44px] flex items-center hover:text-sun transition">Area Soci, Tesseramento & 5×1000</a></li>
+            <li><a href="chi-siamo.html" class="min-h-[44px] flex items-center hover:text-sun transition">Chi Siamo, Sedi & Contatti</a></li>
           </ul>
         </div>
 
-        <!-- Colonna 3: Contatti, Social & Trasparenza (NO WHATSAPP) -->
+        <!-- Colonna 3: Contatti, Social & Trasparenza -->
         <div class="md:col-span-4 space-y-3.5">
           <h4 class="font-extrabold uppercase tracking-wider text-sun text-xs sm:text-sm">Contatti & Trasparenza</h4>
           <p class="text-xs text-white/80">
-            Email Ufficiale: <a href="mailto:proloco.cavaglio@gmail.com" class="underline hover:text-sun font-bold text-white">proloco.cavaglio@gmail.com</a>
+            Email Ufficiale: <a href="mailto:proloco.cavaglio@gmail.com" class="inline-flex items-center min-h-[44px] underline hover:text-sun font-bold text-white">proloco.cavaglio@gmail.com</a>
           </p>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <a href="https://www.instagram.com/proloco_cavaglio/" target="_blank" rel="noopener" class="btn-press inline-flex items-center gap-1.5 bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white font-extrabold text-xs uppercase px-4 py-2.5 rounded-full shadow transition">
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a href="https://www.instagram.com/proloco_cavaglio/" target="_blank" rel="noopener" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white font-extrabold text-xs uppercase px-4 py-2.5 rounded-full shadow transition">
               Instagram @proloco_cavaglio ↗
             </a>
-            <a href="chi-siamo.html#contatti" class="btn-press inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs uppercase px-4 py-2.5 rounded-full transition">
+            <a href="chi-siamo.html#contatti" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs uppercase px-4 py-2.5 rounded-full transition">
               Modulo Contatti →
             </a>
           </div>
-          <div class="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-            <button onclick="window.openPrivacyModal()" class="text-sun underline hover:text-white font-bold transition">
+          <div class="pt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            <button onclick="window.openPrivacyModal()" class="min-h-[44px] inline-flex items-center text-sun underline hover:text-white font-bold transition">
               Informativa Privacy (GDPR)
             </button>
-            <button onclick="window.openTransparencyDoc('statuto')" class="text-white/80 underline hover:text-sun transition">
+            <button onclick="window.openTransparencyDoc('statuto')" class="min-h-[44px] inline-flex items-center text-white/80 underline hover:text-sun transition">
               Trasparenza APS (D.Lgs. 117/2017)
             </button>
           </div>
         </div>
       </div>
 
-      <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-2 tabular-nums">
+      <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-xs text-white/70 gap-3 tabular-nums">
         <span>© 2026 Pro Loco Cavaglio d'Agogna APS • CF 91004540034 • P.IVA 01501400038</span>
-        <div class="flex items-center gap-3">
-          <button onclick="window.openPrivacyModal()" class="underline hover:text-white transition">Privacy & Cookie Policy</button>
-          <span>•</span>
-          <span>Sito statico ospitato su GitHub Pages</span>
-        </div>
+        <button onclick="window.openPrivacyModal()" class="min-h-[44px] inline-flex items-center underline hover:text-white transition">Privacy & Cookie Policy</button>
       </div>
     `;
   }
@@ -393,7 +389,11 @@
 
   window.toggleMobileMenu = function () {
     const m = document.getElementById('mobile-menu');
-    if (m) m.classList.toggle('hidden');
+    const btn = document.getElementById('mobile-menu-btn');
+    if (m) {
+      const isHidden = m.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+    }
   };
 
   window.closeModal = function (id) {
@@ -442,16 +442,45 @@
     }
   };
 
-  window.sharePage = function (title, customUrl) {
+  window.sharePage = async function (title, customUrl) {
     const url = customUrl || window.location.href;
-    const shareText = `🎉 *${title}* – Pro Loco Cavaglio d'Agogna APS\nScopri tutti i dettagli sul sito ufficiale:\n${url}`;
+    const shareTitle = title || document.title;
+    const shareText = `🎉 ${shareTitle} – Associazione Turistica Pro Loco Cavaglio d'Agogna APS`;
+    const isMobile = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 0 && window.innerWidth < 1024);
+
+    if (navigator.share && isMobile) {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: url
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    // Fallback su desktop (o se navigator.share non è disponibile): copia negli appunti + conferma
+    const fullText = `${shareText}\n${url}`;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(url);
+        window.showToast('Link copiato negli appunti! Ora puoi condividerlo.');
+        return;
+      } catch (err) {}
+    }
+
     const textarea = document.getElementById('share-preview-text');
     const waLink = document.getElementById('share-wa-link');
     if (textarea && waLink) {
-      textarea.value = shareText;
-      waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      textarea.value = fullText;
+      waLink.href = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
       const m = document.getElementById('share-modal');
       if (m) m.classList.remove('hidden');
+    } else {
+      window.copyTextSafe(url, 'Link copiato negli appunti!');
     }
   };
 

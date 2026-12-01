@@ -194,6 +194,8 @@
 
     const start = displayedCount;
     const end = Math.min(start + CHUNK_SIZE, activePhotoList.length);
+    const activeAlbum = (typeof FOTO_DATABASE !== 'undefined' && FOTO_DATABASE[currentAlbumKey]) ? FOTO_DATABASE[currentAlbumKey] : null;
+    const albumLabel = activeAlbum ? activeAlbum.titolo : 'Pro Loco Cavaglio d\'Agogna';
 
     for (let i = start; i < end; i++) {
       const item = activePhotoList[i];
@@ -211,7 +213,7 @@
       card.innerHTML = `
         <img
           src="${thumbUrl}"
-          alt="${item.name}"
+          alt="Foto ${albumLabel} - ${item.name}"
           loading="lazy"
           decoding="async"
           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackUrl}';}else{this.style.opacity='0.2';}"

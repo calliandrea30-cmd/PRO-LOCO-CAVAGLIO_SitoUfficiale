@@ -64,22 +64,22 @@
     let primaryBtn = '';
     if (isSoldOut) {
       primaryBtn = `
-        <button disabled class="w-full bg-[#DC2626] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full shadow-sm cursor-not-allowed flex items-center justify-center gap-2">
+        <button disabled class="w-full min-h-[44px] bg-[#DC2626] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full shadow-sm cursor-not-allowed flex items-center justify-center gap-2">
           SOLD OUT – Posti Terminati
         </button>`;
     } else if (isFree) {
       primaryBtn = `
-        <div class="w-full bg-hill-light text-hill-dark font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full border border-hill/30 text-center">
+        <div class="w-full min-h-[44px] bg-hill-light text-hill-dark font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full border border-hill/30 flex items-center justify-center text-center">
           Ingresso Libero • Nessuna Prenotazione
         </div>`;
     } else if (isBookable) {
       primaryBtn = `
-        <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, vorrei informazioni / prenotare per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="btn-press w-full bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full shadow-md flex items-center justify-center gap-2 transition">
+        <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, vorrei informazioni / prenotare per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="btn-press w-full min-h-[44px] bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full shadow-md flex items-center justify-center gap-2 transition">
           Prenota su WhatsApp
         </a>`;
     } else {
       primaryBtn = `
-        <button disabled class="w-full bg-paper text-ink/40 font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full border border-ink/10 cursor-not-allowed flex items-center justify-center gap-2">
+        <button disabled class="w-full min-h-[44px] bg-paper text-ink/40 font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full border border-ink/10 cursor-not-allowed flex items-center justify-center gap-2">
           Evento Concluso
         </button>`;
     }
@@ -89,21 +89,21 @@
     if (!isPast) {
       bottomActionsHtml = `
         <div class="grid ${ev.hasPoster ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
-          <button onclick="window.openEventDetail('${ev.id}')" class="btn-press bg-paper hover:bg-sun text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition text-center">
-            Dettagli Evento
+          <button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] bg-paper hover:bg-sun text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition flex items-center justify-center text-center">
+            Programma & Dettagli
           </button>
           ${ev.hasPoster ? `
-            <button onclick="window.downloadPoster('${ev.id}')" class="btn-press bg-hill-light hover:bg-hill hover:text-white text-hill-dark font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition inline-flex items-center justify-center gap-1">
+            <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] bg-hill-light hover:bg-hill hover:text-white text-hill-dark font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition inline-flex items-center justify-center gap-1">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               Locandina
             </button>` : ''}
         </div>`;
     } else {
       const leftAction = hasCover
-        ? `<button onclick="window.openEventDetail('${ev.id}')" class="btn-press bg-paper hover:bg-sun text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition text-center">
+        ? `<button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] bg-paper hover:bg-sun text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition flex items-center justify-center text-center">
             Locandina
           </button>`
-        : `<span class="bg-paper/80 text-ink/50 font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full text-center select-none tabular-nums">
+        : `<span class="min-h-[44px] bg-paper/80 text-ink/50 font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full flex items-center justify-center text-center select-none tabular-nums">
             Archivio ${ev.year}
           </span>`;
 
@@ -111,8 +111,8 @@
         <div class="grid ${ev.albumUrl ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
           ${leftAction}
           ${ev.albumUrl ? `
-            <a href="${ev.albumUrl}" target="_blank" rel="noopener" class="btn-press bg-sun hover:bg-sun-dark text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition inline-flex items-center justify-center gap-1">
-              Foto Drive ↗
+            <a href="${ev.albumUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] bg-sun hover:bg-sun-dark text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition inline-flex items-center justify-center gap-1">
+              Foto Evento ↗
             </a>` : ''}
         </div>`;
     }
@@ -262,19 +262,19 @@
     if (extraActions) {
       extraActions.innerHTML = `
         ${ev.hasPoster ? `
-          <button onclick="window.downloadPoster('${ev.id}')" class="btn-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-hill-light hover:bg-hill hover:text-white text-hill-dark font-extrabold uppercase text-xs transition">
+          <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-hill-light hover:bg-hill hover:text-white text-hill-dark font-extrabold uppercase text-xs transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             Scarica Locandina
           </button>` : ''}
         ${ev.posterViewUrl ? `
-          <a href="${ev.posterViewUrl}" target="_blank" rel="noopener" class="btn-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cobalt-light hover:bg-cobalt hover:text-white text-cobalt font-extrabold uppercase text-xs transition">
-            Vedi su Drive ↗
+          <a href="${ev.posterViewUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cobalt-light hover:bg-cobalt hover:text-white text-cobalt font-extrabold uppercase text-xs transition">
+            Apri Locandina ↗
           </a>` : ''}
         ${ev.albumUrl ? `
-          <a href="${ev.albumUrl}" target="_blank" rel="noopener" class="btn-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sun hover:bg-sun-dark text-ink font-extrabold uppercase text-xs transition">
-            Foto Evento Drive ↗
+          <a href="${ev.albumUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sun hover:bg-sun-dark text-ink font-extrabold uppercase text-xs transition">
+            Foto Evento ↗
           </a>` : ''}
-        <button onclick="window.shareEvent('${ev.id}')" class="btn-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-paper hover:bg-sun text-ink font-extrabold uppercase text-xs transition">
+        <button onclick="window.shareEvent('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-paper hover:bg-sun text-ink font-extrabold uppercase text-xs transition">
           Condividi
         </button>
       `;
@@ -284,24 +284,24 @@
     if (bookBtn) {
       if (ev.status === 'soldout') {
         bookBtn.disabled = true;
-        bookBtn.className = 'px-5 py-2.5 rounded-full bg-[#DC2626] text-white font-extrabold text-xs uppercase cursor-not-allowed';
+        bookBtn.className = 'min-h-[44px] px-5 py-2.5 rounded-full bg-[#DC2626] text-white font-extrabold text-xs uppercase cursor-not-allowed';
         bookBtn.textContent = 'SOLD OUT – Posti Terminati';
         bookBtn.onclick = null;
       } else if (ev.status === 'free') {
         bookBtn.disabled = true;
-        bookBtn.className = 'px-5 py-2.5 rounded-full bg-hill-light text-hill-dark font-extrabold text-xs uppercase cursor-default';
+        bookBtn.className = 'min-h-[44px] px-5 py-2.5 rounded-full bg-hill-light text-hill-dark font-extrabold text-xs uppercase cursor-default';
         bookBtn.textContent = 'Ingresso Libero';
         bookBtn.onclick = null;
       } else if (ev.status === 'bookable' || ev.status === 'prenotabile') {
         bookBtn.disabled = false;
-        bookBtn.className = 'btn-press px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs uppercase shadow transition';
+        bookBtn.className = 'btn-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs uppercase shadow transition';
         bookBtn.textContent = 'Prenota su WhatsApp';
         bookBtn.onclick = function () {
           window.open(`https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, desidero prenotare per: ' + ev.title)}`, '_blank', 'noopener');
         };
       } else {
         bookBtn.disabled = true;
-        bookBtn.className = 'px-5 py-2.5 rounded-full bg-paper text-ink/40 font-extrabold text-xs uppercase cursor-not-allowed';
+        bookBtn.className = 'min-h-[44px] px-5 py-2.5 rounded-full bg-paper text-ink/40 font-extrabold text-xs uppercase cursor-not-allowed';
         bookBtn.textContent = 'Evento Concluso';
         bookBtn.onclick = null;
       }
@@ -326,7 +326,7 @@
     if (typeof EVENTI_DATA === 'undefined') return;
     const ev = EVENTI_DATA.find(e => e.id === eventId);
     if (!ev) return;
-    const directUrl = `${window.location.origin}/eventi.html#${ev.id}`;
+    const directUrl = new URL(`eventi.html#${ev.id}`, window.location.href).href;
     if (window.sharePage) {
       window.sharePage(ev.title, directUrl);
     }
@@ -354,22 +354,22 @@
     let primaryBtn = '';
     if (isSoldOut) {
       primaryBtn = `
-        <button disabled class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#DC2626] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3.5 rounded-full shadow-lg cursor-not-allowed opacity-95">
+        <button disabled class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#DC2626] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-lg cursor-not-allowed opacity-95">
           SOLD OUT – Posti Terminati
         </button>`;
     } else if (isBookable) {
       primaryBtn = `
-        <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, vorrei informazioni / prenotare per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="btn-press flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-6 py-3.5 rounded-full shadow-lg transition">
+        <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, vorrei informazioni / prenotare per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="btn-press flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-6 py-3 rounded-full shadow-lg transition">
           Prenota su WhatsApp
         </a>`;
     } else if (isFree) {
       primaryBtn = `
-        <div class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-hill text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3.5 rounded-full shadow-md">
+        <div class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-hill text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-md">
           Ingresso Libero
         </div>`;
     } else {
       primaryBtn = `
-        <button disabled class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-paper text-ink/40 font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3.5 rounded-full shadow-sm cursor-not-allowed">
+        <button disabled class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-paper text-ink/40 font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-sm cursor-not-allowed">
           Evento Concluso
         </button>`;
     }
@@ -377,12 +377,12 @@
     let countdownElHtml = '';
     if (!isPast && heroEv.isoDate) {
       countdownElHtml = `
-        <div class="bg-ink/65 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-sun tabular-nums">
-          Partenza: <span id="hero-countdown">--g --h --m</span>
+        <div id="hero-countdown" class="bg-ink/75 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-sun tabular-nums shadow">
+          Countdown: --g --h --m --s
         </div>`;
     } else {
       countdownElHtml = `
-        <div class="bg-ink/65 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white/80">
+        <div class="bg-ink/75 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white/80">
           Prossimi Eventi in Arrivo
         </div>`;
     }
@@ -415,15 +415,15 @@
 
       <div class="relative z-10 flex flex-wrap items-center gap-2.5">
         ${primaryBtn}
-        <button onclick="window.openEventDetail('${ev.id}')" class="btn-press inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3.5 rounded-full transition">
+        <button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full transition">
           Programma & Menù
         </button>
         ${ev.hasPoster ? `
-          <button onclick="window.downloadPoster('${ev.id}')" class="btn-press inline-flex items-center justify-center gap-1.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wide px-4 py-3.5 rounded-full transition" title="Scarica Locandina Ufficiale">
+          <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wide px-4 py-3 rounded-full transition" title="Scarica Locandina Ufficiale">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             Locandina
           </button>` : ''}
-        <button onclick="window.shareEvent('${ev.id}')" class="btn-press p-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 transition" title="Condividi evento">
+        <button onclick="window.shareEvent('${ev.id}')" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 transition" title="Condividi evento" aria-label="Condividi ${ev.title}">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
         </button>
       </div>
@@ -434,28 +434,17 @@
     }
   }
 
-  // Rendering dei 3 album fotografici più recenti nella Home page
+  // Rendering dei 3 album fotografici più recenti nella Home page (senza card Menù & Cucina)
   function renderHomePhotoAlbums() {
     const container = document.getElementById('home-photo-albums-grid');
     if (!container) return;
-
-    let html = `
-      <a href="menu.html" class="btn-press group text-left rounded-3xl p-6 bg-gradient-to-br from-[#1B4965] to-cobalt text-white flex flex-col justify-between min-h-[190px] shadow-md hover:-translate-y-1 transition">
-        <span class="sticker-badge -rotate-2 self-start bg-sun text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
-          Listino Ufficiale
-        </span>
-        <div>
-          <h3 class="font-display text-2xl uppercase">Menù & Cucina</h3>
-          <p class="text-xs text-white/90 mt-1">Cucina, birre alla spina e listino piatti →</p>
-        </div>
-      </a>
-    `;
 
     const sortedAlbums = (typeof window.getSortedAlbums === 'function')
       ? window.getSortedAlbums()
       : (typeof FOTO_DATABASE !== 'undefined' ? Object.keys(FOTO_DATABASE).map(k => FOTO_DATABASE[k]) : []);
 
     const top3 = sortedAlbums.slice(0, 3);
+    let html = '';
     top3.forEach((album, idx) => {
       const rotClass = idx % 2 === 0 ? 'rotate-2' : '-rotate-2';
       const count = album.totale || (album.foto ? album.foto.length : 0);

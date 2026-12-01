@@ -102,28 +102,33 @@
         .sort((a, b) => new Date(a.isoDate) - new Date(b.isoDate));
       if (upcoming[0]) targetDate = new Date(upcoming[0].isoDate).getTime();
     }
-    if (!targetDate) {
-      targetDate = new Date('2026-11-29T07:45:00').getTime();
+    if (!targetDate || isNaN(targetDate)) {
+      targetDate = new Date('2026-12-24T21:30:00+01:00').getTime();
     }
 
     function update() {
       const now = Date.now();
-      const diff = targetDate - now;
+      const diff = Math.max(0, targetDate - now);
 
-      if (diff <= 0) {
-        el.textContent = 'Oggi!';
+      if (diff === 0) {
+        el.textContent = 'Evento in corso!';
+        if (window._heroCountdownTimer) {
+          clearInterval(window._heroCountdownTimer);
+          window._heroCountdownTimer = null;
+        }
         return;
       }
 
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
       const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      el.textContent = `-${String(d).padStart(2, '0')}g ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`;
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      el.textContent = `Countdown: ${String(d).padStart(2, '0')}g ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
     }
 
     update();
     if (window._heroCountdownTimer) clearInterval(window._heroCountdownTimer);
-    window._heroCountdownTimer = setInterval(update, 60000);
+    window._heroCountdownTimer = setInterval(update, 1000);
   };
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -43,20 +43,20 @@ const EVENTI_DATA = [
         id: 'vigilia-2026',
         title: 'Auguri di Natale',
         year: '2026',
-        isoDate: '2026-12-24T21:00:00',
+        isoDate: '2026-12-24T21:30:00+01:00',
         status: 'free',
         hasPoster: false,
         badge: 'Vigilia di Natale • 2026',
         stickerText: '24 DIC 2026',
         stickerBg: 'bg-hill text-white',
         dateDay: 'Giovedì 24 Dicembre 2026',
-        dateTime: 'Dopo la Messa della Vigilia',
+        dateTime: 'Dopo la messa della vigilia',
         location: 'Cavaglio d\'Agogna',
         entry: 'Senza Prenotazione',
         gradient: 'from-[#233D2C] to-[#8B2635]',
         summary: 'Vin brulé e auguri di Natale dopo la messa della vigilia.',
         program: [
-          'Sera del 24 Dicembre – Dopo la Messa della Vigilia: Vin brulé e auguri di Natale'
+          'Sera del 24 Dicembre – Dopo la Messa della Vigilia (ore 21:30 circa): Vin brulé e auguri di Natale'
         ],
         menu: [],
         contacts: ''
