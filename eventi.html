@@ -80,13 +80,13 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span class="inline-block bg-sun text-ink text-xs font-extrabold uppercase px-3.5 py-1 rounded-full mb-3 tabular-nums">
-              Programmazione & Memoria Storica 2025–2026
+              Programmazione & Memoria Storica 2025–2027
             </span>
             <h1 class="font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">
               CALENDARIO EVENTI & ARCHIVIO
             </h1>
             <p class="text-sm sm:text-base text-white/90 max-w-2xl mt-3 leading-relaxed">
-              Tutti gli appuntamenti della <strong>Pro Loco Cavaglio d'Agogna APS</strong>: consulta le locandine ufficiali, i programmi gastronomici, le modalità di partecipazione e gli scatti d'archivio.
+              Tutti gli appuntamenti della <strong>Pro Loco Cavaglio d'Agogna APS</strong>: consulta le locandine ufficiali, i programmi gastronomici, le modalità di partecipazione, la bozza del calendario 2027 e gli scatti d'archivio.
             </p>
           </div>
           <button onclick="window.sharePage('Calendario Eventi – Pro Loco Cavaglio d\'Agogna APS')" class="btn-press min-h-[44px] inline-flex items-center gap-2 bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3.5 rounded-full shadow-lg transition self-start md:self-auto shrink-0">
@@ -99,11 +99,12 @@
     <!-- CONTENUTO EVENTI CON FILTRI TABULARI -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <div class="flex flex-wrap items-center gap-2.5 mb-8 tabular-nums">
-        <button onclick="window.filterEvents('tutti')" data-filter="tutti" class="filter-btn btn-press min-h-[44px] bg-ink text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
-          Tutti gli Eventi
-        </button>
-        <button onclick="window.filterEvents('upcoming')" data-filter="upcoming" class="filter-btn btn-press min-h-[44px] bg-white text-ink border border-ink/15 text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
+        <button onclick="window.filterEvents('upcoming')" data-filter="upcoming" class="filter-btn btn-press min-h-[44px] bg-ink text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
           Prossimi Appuntamenti
+        </button>
+        <button onclick="window.filterEvents('2027')" data-filter="2027" class="filter-btn btn-press min-h-[44px] bg-white text-ink border border-ink/15 text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition inline-flex items-center gap-1.5">
+          <span>Calendario 2027</span>
+          <span class="bg-sun text-ink text-[10px] font-extrabold px-2 py-0.5 rounded-full">Bozza</span>
         </button>
         <button onclick="window.filterEvents('2026')" data-filter="2026" class="filter-btn btn-press min-h-[44px] bg-white text-ink border border-ink/15 text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
           Stagione 2026
@@ -111,7 +112,13 @@
         <button onclick="window.filterEvents('2025')" data-filter="2025" class="filter-btn btn-press min-h-[44px] bg-white text-ink border border-ink/15 text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
           Archivio 2025
         </button>
+        <button onclick="window.filterEvents('tutti')" data-filter="tutti" class="filter-btn btn-press min-h-[44px] bg-white text-ink border border-ink/15 text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
+          Tutti gli Eventi
+        </button>
       </div>
+
+      <!-- Banner Contestuale (Prossimi Appuntamenti -> Bozza 2027 / Nota Bozza 2027) -->
+      <div id="events-filter-banner" class="hidden"></div>
 
       <!-- Griglia Eventi Completa -->
       <div class="bg-cobalt rounded-[2rem] p-5 sm:p-8">

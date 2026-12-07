@@ -1,8 +1,123 @@
 /**
- * Database Ufficiale Eventi Pro Loco Cavaglio d'Agogna APS (2025–2026)
+ * Database Ufficiale Eventi Pro Loco Cavaglio d'Agogna APS (2025–2027)
  * Utilizzato sia dalla Home Page (primi 3 eventi) che dal Calendario Eventi (eventi.html)
  */
 const EVENTI_DATA = [
+      // =========================================================
+      // BOZZA PROGRAMMA 2027 (Solo titolo e data – dettagli in arrivo)
+      // =========================================================
+      {
+        id: 'carnevale-2027',
+        title: 'Carnevale all\'Area Feste',
+        year: '2027',
+        isoDate: '2027-02-06T15:00:00',
+        status: 'draft',
+        isDraft: true,
+        hasPoster: false,
+        badge: 'Bozza • 2027',
+        stickerText: '06 FEB 2027',
+        stickerBg: 'bg-sun text-ink',
+        dateDay: 'Sabato 6 Febbraio 2027',
+        gradient: 'from-[#1E3A5F] to-[#E056A0]'
+      },
+      {
+        id: 'pompieropoli-2027',
+        title: 'Pompieropoli',
+        year: '2027',
+        isoDate: '2027-05-15T10:00:00',
+        status: 'draft',
+        isDraft: true,
+        hasPoster: false,
+        badge: 'Bozza • 2027',
+        stickerText: 'MAGGIO 2027',
+        stickerBg: 'bg-sun text-ink',
+        dateDay: 'Maggio 2027 (Data da definire)',
+        gradient: 'from-[#991B1B] to-[#FF5A26]'
+      },
+      {
+        id: 'ciliegie-2027',
+        title: 'Festa delle Ciliegie',
+        year: '2027',
+        isoDate: '2027-06-05T19:00:00',
+        status: 'draft',
+        isDraft: true,
+        hasPoster: false,
+        badge: 'Bozza • 2027',
+        stickerText: '05 GIU 2027',
+        stickerBg: 'bg-sun text-ink',
+        dateDay: 'Sabato 5 Giugno 2027',
+        gradient: 'from-[#7F1D1D] to-[#DC2626]'
+      },
+      {
+        id: 'notti-vino-2027',
+        title: 'Notti del Vino',
+        year: '2027',
+        isoDate: '2027-06-26T18:00:00',
+        status: 'draft',
+        isDraft: true,
+        hasPoster: false,
+        badge: 'Bozza • 2027',
+        stickerText: '26 GIU 2027',
+        stickerBg: 'bg-sun text-ink',
+        dateDay: 'Sabato 26 Giugno 2027',
+        gradient: 'from-[#591521] to-[#8B2635]'
+      },
+      {
+        id: 'cavaglio-stelle-2027',
+        title: 'Festa Patronale "Cavaglio sotto le Stelle 2027"',
+        year: '2027',
+        isoDate: '2027-07-16T19:00:00',
+        status: 'draft',
+        isDraft: true,
+        hasPoster: false,
+        badge: 'Bozza • 2027',
+        stickerText: '16–19 LUG 2027',
+        stickerBg: 'bg-sun text-ink',
+        dateDay: '16 – 19 Luglio 2027',
+        gradient: 'from-[#1D37CC] to-[#2A4BFF]'
+      },
+      {
+        id: 'san-mamante-2027',
+        title: 'Festa di San Mamante',
+        year: '2027',
+        isoDate: '2027-09-11T19:00:00',
+        status: 'draft',
+        isDraft: true,
+        hasPoster: false,
+        badge: 'Bozza • 2027',
+        stickerText: '11 SET 2027',
+        stickerBg: 'bg-sun text-ink',
+        dateDay: 'Sabato 11 Settembre 2027',
+        gradient: 'from-[#1E3A5F] to-[#4A7C59]'
+      },
+      {
+        id: 'oktoberfest-2027',
+        title: 'Oktoberfest',
+        year: '2027',
+        isoDate: '2027-10-01T19:00:00',
+        status: 'draft',
+        isDraft: true,
+        hasPoster: false,
+        badge: 'Bozza • 2027',
+        stickerText: '1–2 OTT 2027',
+        stickerBg: 'bg-sun text-ink',
+        dateDay: '1 – 2 Ottobre 2027',
+        gradient: 'from-[#1B4965] to-[#2D6A4F]'
+      },
+      {
+        id: 'castagnata-2027',
+        title: 'Castagnata',
+        year: '2027',
+        isoDate: '2027-11-01T15:00:00',
+        status: 'draft',
+        isDraft: true,
+        hasPoster: false,
+        badge: 'Bozza • 2027',
+        stickerText: '01 NOV 2027',
+        stickerBg: 'bg-sun text-ink',
+        dateDay: 'Lunedì 1 Novembre 2027',
+        gradient: 'from-[#6B2A14] to-[#FF5A26]'
+      },
       {
         id: 'carru-2026',
         title: 'Gita a Carrù',

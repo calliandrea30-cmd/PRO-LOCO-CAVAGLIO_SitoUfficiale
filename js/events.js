@@ -1,13 +1,20 @@
 /**
- * Gestione Eventi e Locandine (2025–2026)
+ * Gestione Eventi e Locandine (2025–2027)
  * Pro Loco Cavaglio d'Agogna APS
  */
 
 (function () {
   'use strict';
 
+  // Verifica se un evento è in bozza (es. programmazione 2027)
+  function isDraftEvent(ev) {
+    return Boolean(ev && (ev.isDraft || ev.status === 'draft'));
+  }
+
   // Verifica se un evento è già concluso rispetto alla data odierna
   function isEventConcluded(ev) {
+    if (!ev) return false;
+    if (isDraftEvent(ev)) return false;
     if (ev.status === 'past') return true;
     if (!ev.isoDate) return false;
     const evEnd = new Date(ev.isoDate);
@@ -32,27 +39,81 @@
   }
 
   // Restituisce gli eventi futuri/in programma ordinati per data crescente (il più vicino per primo)
-  function getUpcomingEvents() {
+  function getUpcomingEvents(includeDrafts = false) {
     if (typeof EVENTI_DATA === 'undefined') return [];
     return EVENTI_DATA
-      .filter(e => !isEventConcluded(e))
+      .filter(e => !isEventConcluded(e) && (includeDrafts || !isDraftEvent(e)))
       .sort((a, b) => new Date(a.isoDate || 0) - new Date(b.isoDate || 0));
   }
 
-  // Restituisce i 3 eventi per la Home: prioritari quelli futuri imminenti
+  // Restituisce i 3 eventi per la Home: prioritari quelli futuri confermati, poi bozze o recenti conclusi
   function getHomeEvents() {
-    const upcoming = getUpcomingEvents();
-    if (upcoming.length >= 3) {
-      return upcoming.slice(0, 3);
+    const confirmedUpcoming = getUpcomingEvents(false);
+    if (confirmedUpcoming.length >= 3) {
+      return confirmedUpcoming.slice(0, 3);
     }
-    // Se ci sono meno di 3 eventi futuri, completa con gli eventi più recentemente conclusi
     const concluded = EVENTI_DATA
       .filter(e => isEventConcluded(e))
       .sort((a, b) => new Date(b.isoDate || 0) - new Date(a.isoDate || 0));
-    return [...upcoming, ...concluded].slice(0, 3);
+    if (confirmedUpcoming.length > 0) {
+      return [...confirmedUpcoming, ...concluded].slice(0, 3);
+    }
+    const upcomingWithDrafts = getUpcomingEvents(true);
+    if (upcomingWithDrafts.length >= 3) {
+      return upcomingWithDrafts.slice(0, 3);
+    }
+    return [...upcomingWithDrafts, ...concluded].slice(0, 3);
+  }
+
+  function createDraftEventCard(ev) {
+    return `
+      <article class="ticket-scallop shadow-xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+        <div class="p-3 pb-0">
+          <div class="h-32 rounded-2xl bg-gradient-to-br ${ev.gradient} p-4 flex flex-col justify-between text-white relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 relative z-10">
+              <span class="sticker-badge -rotate-2 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider tabular-nums ${ev.stickerBg}">
+                ${ev.stickerText}
+              </span>
+              <button type="button" onclick="event.stopPropagation(); window.shareEvent('${ev.id}')" class="btn-press p-2 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-sm text-white transition cursor-pointer" title="Condividi evento" aria-label="Condividi ${ev.title}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              </button>
+            </div>
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-white drop-shadow">${ev.badge}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 flex-grow flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-2xl uppercase text-ink tracking-wide leading-tight mb-4">
+              ${ev.title}
+            </h3>
+            <div class="space-y-2 text-xs border-y border-dashed border-ink/20 py-3.5 tabular-nums">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase font-extrabold text-ink/45 tracking-wider">DATA</span>
+                <span class="font-bold text-ink bg-cobalt-light text-cobalt px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 space-y-3">
+            <div class="ticket-watermark text-center text-3xl uppercase leading-none py-1">
+              PRO LOCO CAVAGLIO
+            </div>
+            <div class="w-full min-h-[44px] bg-sun-light text-ink font-extrabold text-xs uppercase tracking-wider py-3 px-4 rounded-full border border-sun flex items-center justify-center text-center">
+              Dettagli e programma in arrivo
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
   }
 
   function createEventCard(evRaw, options = {}) {
+    if (isDraftEvent(evRaw)) {
+      return createDraftEventCard(evRaw);
+    }
     const ev = getEffectiveEvent(evRaw);
     const isSoldOut = ev.status === 'soldout';
     const isFree = ev.status === 'free';
@@ -189,7 +250,7 @@
   window.openEventDetail = function (eventId) {
     if (typeof EVENTI_DATA === 'undefined') return;
     const rawEv = EVENTI_DATA.find(e => e.id === eventId);
-    if (!rawEv) return;
+    if (!rawEv || isDraftEvent(rawEv)) return;
     const ev = getEffectiveEvent(rawEv);
 
     const modal = document.getElementById('detail-modal');
@@ -326,7 +387,8 @@
     if (typeof EVENTI_DATA === 'undefined') return;
     const ev = EVENTI_DATA.find(e => e.id === eventId);
     if (!ev) return;
-    const directUrl = new URL(`eventi.html#${ev.id}`, window.location.href).href;
+    const targetPath = isDraftEvent(ev) ? 'eventi.html?filtro=2027' : `eventi.html#${ev.id}`;
+    const directUrl = new URL(targetPath, window.location.href).href;
     if (window.sharePage) {
       window.sharePage(ev.title, directUrl);
     }
@@ -337,8 +399,12 @@
     const heroCard = document.getElementById('hero-event-card');
     if (!heroCard || typeof EVENTI_DATA === 'undefined') return;
 
-    const upcoming = getUpcomingEvents();
-    let heroEv = upcoming[0];
+    const confirmedUpcoming = getUpcomingEvents(false);
+    let heroEv = confirmedUpcoming[0];
+    if (!heroEv) {
+      const draftUpcoming = getUpcomingEvents(true);
+      heroEv = draftUpcoming[0];
+    }
     if (!heroEv) {
       const allSorted = [...EVENTI_DATA].sort((a, b) => new Date(b.isoDate || 0) - new Date(a.isoDate || 0));
       heroEv = allSorted[0];
@@ -346,13 +412,19 @@
     if (!heroEv) return;
 
     const ev = getEffectiveEvent(heroEv);
+    const isDraft = isDraftEvent(ev);
     const isSoldOut = ev.status === 'soldout';
     const isFree = ev.status === 'free';
     const isBookable = ev.status === 'bookable' || ev.status === 'prenotabile';
     const isPast = ev.status === 'past';
 
     let primaryBtn = '';
-    if (isSoldOut) {
+    if (isDraft) {
+      primaryBtn = `
+        <a href="eventi.html?filtro=2027" class="btn-press flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-md transition">
+          Scopri il Programma 2027 →
+        </a>`;
+    } else if (isSoldOut) {
       primaryBtn = `
         <button disabled class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#DC2626] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-lg cursor-not-allowed opacity-95">
           SOLD OUT – Posti Terminati
@@ -398,26 +470,30 @@
       <div class="relative z-10 my-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-7 space-y-3">
         <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun tabular-nums">
           <span>${ev.dateDay}</span>
-          <span>•</span>
-          <span>${ev.dateTime}</span>
+          ${!isDraft && ev.dateTime ? `<span>•</span><span>${ev.dateTime}</span>` : ''}
         </div>
         <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-none">
           ${ev.title}
         </h2>
-        <p class="text-sm text-white/90 leading-relaxed">
-          ${ev.summary || 'Unisciti a noi per vivere insieme le feste e le iniziative di Cavaglio d\'Agogna!'}
-        </p>
-        <div class="flex flex-wrap gap-2 pt-1 tabular-nums">
-          <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.location}</span>
-          <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.entry}</span>
-        </div>
+        ${!isDraft ? `
+          <p class="text-sm text-white/90 leading-relaxed">
+            ${ev.summary || 'Unisciti a noi per vivere insieme le feste e le iniziative di Cavaglio d\'Agogna!'}
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 tabular-nums">
+            <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.location}</span>
+            <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.entry}</span>
+          </div>` : `
+          <p class="text-sm text-white/90 leading-relaxed">
+            Appuntamento inserito nella bozza del programma 2027. Dettagli e orari verranno resi noti prossimamente.
+          </p>`}
       </div>
 
       <div class="relative z-10 flex flex-wrap items-center gap-2.5">
         ${primaryBtn}
-        <button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full transition">
-          Programma & Menù
-        </button>
+        ${!isDraft ? `
+          <button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full transition">
+            Programma & Menù
+          </button>` : ''}
         ${ev.hasPoster ? `
           <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wide px-4 py-3 rounded-full transition" title="Scarica Locandina Ufficiale">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -464,6 +540,56 @@
     container.innerHTML = html;
   }
 
+  function renderFilterBanner(filterKey) {
+    const bannerEl = document.getElementById('events-filter-banner');
+    if (!bannerEl) return;
+
+    if (filterKey === 'upcoming') {
+      bannerEl.classList.remove('hidden');
+      bannerEl.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-sun shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-sun text-ink text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Novità • Bozza 2027
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink leading-none">
+              Calendario Eventi 2027
+            </h2>
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed max-w-2xl">
+              È uscita la prima bozza del programma 2027 con le date degli appuntamenti. <strong>Potrebbero aggiungersi altri eventi</strong>; dettagli, orari e programmi verranno resi noti prossimamente.
+            </p>
+          </div>
+          <button onclick="window.filterEvents('2027')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3.5 rounded-full shadow transition shrink-0 self-start sm:self-center">
+            Scopri il Programma 2027 →
+          </button>
+        </div>
+      `;
+    } else if (filterKey === '2027') {
+      bannerEl.classList.remove('hidden');
+      bannerEl.innerHTML = `
+        <div class="bg-sun-light rounded-3xl p-5 sm:p-6 border-2 border-sun shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-ink text-sun text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Bozza Programma • Stagione 2027
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink leading-none">
+              Prime Date in Calendario 2027
+            </h2>
+            <p class="text-xs sm:text-sm text-ink/85 leading-relaxed max-w-2xl">
+              *Calendario provvisorio: <strong>potrebbero aggiungersi altri eventi</strong> (tra cui la corsa podistica, con data ancora da definire). Al momento sono riportati solo titolo e data: descrizioni, orari e programmi verranno resi noti prossimamente.
+            </p>
+          </div>
+          <button onclick="window.filterEvents('upcoming')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-white hover:bg-ink hover:text-white text-ink font-extrabold text-xs uppercase tracking-wider px-4 py-3 rounded-full border border-ink/15 shadow-sm transition shrink-0 self-start sm:self-center">
+            ← Prossimi Appuntamenti
+          </button>
+        </div>
+      `;
+    } else {
+      bannerEl.classList.add('hidden');
+      bannerEl.innerHTML = '';
+    }
+  }
+
   window.filterEvents = function (filterKey) {
     if (typeof EVENTI_DATA === 'undefined') return;
 
@@ -477,13 +603,28 @@
       }
     });
 
+    renderFilterBanner(filterKey);
+
     let filtered = EVENTI_DATA;
     if (filterKey === 'upcoming') {
-      filtered = EVENTI_DATA.filter(e => !isEventConcluded(e));
+      const confirmed = getUpcomingEvents(false);
+      filtered = confirmed.length > 0 ? confirmed : getUpcomingEvents(true);
+    } else if (filterKey === '2027') {
+      filtered = EVENTI_DATA
+        .filter(e => e.year === '2027')
+        .sort((a, b) => new Date(a.isoDate || 0) - new Date(b.isoDate || 0));
     } else if (filterKey === '2026') {
       filtered = EVENTI_DATA.filter(e => e.year === '2026');
     } else if (filterKey === '2025') {
       filtered = EVENTI_DATA.filter(e => e.year === '2025');
+    } else if (filterKey === 'tutti') {
+      const upcomingAll = EVENTI_DATA
+        .filter(e => !isEventConcluded(e))
+        .sort((a, b) => new Date(a.isoDate || 0) - new Date(b.isoDate || 0));
+      const concludedAll = EVENTI_DATA
+        .filter(e => isEventConcluded(e))
+        .sort((a, b) => new Date(b.isoDate || 0) - new Date(a.isoDate || 0));
+      filtered = [...upcomingAll, ...concludedAll];
     }
 
     const allGrid = document.getElementById('all-events-grid');
@@ -507,15 +648,25 @@
     // Sezione Home: I 3 album fotografici più recenti
     renderHomePhotoAlbums();
 
-    // Sezione Completa: Calendario Eventi
+    // Sezione Completa: Calendario Eventi (prima schermata predefinita: Prossimi Appuntamenti)
     const allGrid = document.getElementById('all-events-grid');
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramFilter = urlParams.get('filtro');
+    const hash = window.location.hash.replace('#', '');
+    const validFilters = ['upcoming', '2027', '2026', '2025', 'tutti'];
+
     if (allGrid) {
-      window.filterEvents('tutti');
+      let initialFilter = 'upcoming';
+      if (paramFilter && validFilters.includes(paramFilter)) {
+        initialFilter = paramFilter;
+      } else if (hash === '2027' || hash === 'programma-2027') {
+        initialFilter = '2027';
+      }
+      window.filterEvents(initialFilter);
     }
 
     // Apertura da hash dell'URL
-    const hash = window.location.hash.replace('#', '');
-    if (hash && EVENTI_DATA.some(e => e.id === hash)) {
+    if (hash && EVENTI_DATA.some(e => e.id === hash && !isDraftEvent(e))) {
       setTimeout(() => window.openEventDetail(hash), 150);
     }
   });
