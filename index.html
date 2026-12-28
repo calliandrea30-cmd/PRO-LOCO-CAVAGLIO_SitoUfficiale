@@ -26,7 +26,9 @@
   <meta name="twitter:description" content="Sapori delle Colline Novaresi, feste di paese e spirito di comunità: vivi Cavaglio tutto l’anno." />
   <meta name="twitter:image" content="https://calliandrea30-cmd.github.io/PRO-LOCO-CAVAGLIO_SitoUfficiale/assets/og-logo-proloco.png" />
 
-  <!-- Preload Immagine Panoramica Hero -->
+  <!-- Preconnect Font & Preload Immagine Panoramica Hero -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="https://lh3.googleusercontent.com/d/1KsSSRrp4w9_7nZHKhehqGKGcX9z4uw6u=w1400" />
 
   <!-- Tailwind CSS & Font -->
@@ -40,12 +42,13 @@
             cobalt: { DEFAULT: '#2A4BFF', dark: '#1D37CC', light: '#E8EDFF' },
             sun: { DEFAULT: '#FFD426', dark: '#E5B800', light: '#FFF8D6' },
             coral: { DEFAULT: '#FF5A26', dark: '#E04312', light: '#FFE8E0' },
-            paper: { DEFAULT: '#F4F4F1', dark: '#E8E8E3' },
-            ink: { DEFAULT: '#18191C', soft: '#3A3D45' }
+            paper: { DEFAULT: '#F5F3EE', dark: '#EAE7DF' },
+            ink: { DEFAULT: '#141518', soft: '#3A3D45' }
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Anton"', 'sans-serif']
+            display: ['"Anton"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
           }
         }
       }
@@ -118,98 +121,103 @@
   <!-- CONTENUTO PRINCIPALE -->
   <main class="flex-grow w-full">
 
-    <!-- HERO SPLIT 50/50 -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8 sm:pt-10 sm:pb-10">
-      <div class="bg-white rounded-[2rem] overflow-hidden border border-ink/10 shadow-xl grid grid-cols-1 lg:grid-cols-12">
-        <!-- Colonna Sinistra: Panorama di Cavaglio d'Agogna con contrasto editoriale -->
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden bg-ink text-white min-h-[440px]">
+    <!-- HERO SPLIT 50/50 INSET FRAME -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-8 sm:pt-8 sm:pb-10">
+      <div class="hero-frame-shell bg-white rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- Colonna Sinistra: Panorama di Cavaglio d'Agogna con coreografia editoriale -->
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden bg-ink text-white min-h-[460px] sm:min-h-[510px]">
           <img
             src="https://lh3.googleusercontent.com/d/1KsSSRrp4w9_7nZHKhehqGKGcX9z4uw6u=w1400"
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://drive.google.com/thumbnail?id=1KsSSRrp4w9_7nZHKhehqGKGcX9z4uw6u&sz=w1600';}else{this.style.display='none';}"
             alt="Panorama di Cavaglio d'Agogna tra le Colline Novaresi"
-            class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+            class="appear appear--zoom absolute inset-0 w-full h-full object-cover object-center"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/75 to-ink/55 pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#141518]/92 via-[#141518]/62 to-[#141518]/38 pointer-events-none"></div>
 
-          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-5">
-            <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white bg-black/50 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/20">
-              <span class="w-2.5 h-2.5 rounded-full bg-hill"></span>
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-6 appear appear--soft" style="--d:80ms">
+            <span class="liquid-glass liquid-glass--dark inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white px-3.5 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-hill shadow-[0_0_8px_rgba(110,179,78,0.8)]"></span>
               Cavaglio d'Agogna (NO)
             </span>
+            <span class="font-mono-label text-[10px] text-white/75 hidden sm:inline">45°36'N · 8°29'E</span>
           </div>
 
-          <div class="relative z-10 my-2 space-y-4">
-            <h1 class="font-display uppercase text-white/90 leading-[1.08] tracking-wide break-words drop-shadow" style="font-size: clamp(1rem, 1.75vw, 1.3rem);">
+          <div class="relative z-10 my-2 space-y-5">
+            <h1 class="appear appear--blur font-display uppercase text-white/92 leading-[1.08] tracking-wide break-words drop-shadow" style="--d:160ms; font-size: clamp(1rem, 1.65vw, 1.25rem);">
               ASSOCIAZIONE TURISTICA PRO LOCO<br class="hidden sm:inline" />
               CAVAGLIO D'AGOGNA APS
             </h1>
 
-            <p class="font-display uppercase leading-[1.2] tracking-tight drop-shadow-md flex flex-wrap items-center gap-x-2 gap-y-2.5" style="font-size: clamp(1.55rem, 3.1vw, 2.35rem);">
-              <span class="hl-tag bg-coral text-white shadow">SAPORI DELLE COLLINE NOVARESI,</span>
-              <span class="hl-tag bg-sun text-ink shadow">FESTE DI PAESE</span>
-              <span class="text-white">E</span>
-              <span class="hl-tag bg-hill text-white shadow">SPIRITO DI COMUNITÀ:</span>
-              <span class="hl-tag bg-cobalt text-white shadow">VIVI CAVAGLIO TUTTO L’ANNO.</span>
+            <p class="font-display uppercase leading-[1.18] tracking-tight drop-shadow-md flex flex-wrap items-center gap-x-2 gap-y-2.5" style="font-size: clamp(1.55rem, 3.1vw, 2.4rem);">
+              <span class="appear appear--pop hl-tag bg-coral text-white" style="--d:240ms">SAPORI DELLE COLLINE NOVARESI,</span>
+              <span class="appear appear--pop hl-tag bg-sun text-ink" style="--d:310ms">FESTE DI PAESE</span>
+              <span class="appear appear--pop hl-tag bg-[#141518]/85 text-white border border-white/20" style="--d:350ms">E</span>
+              <span class="appear appear--pop hl-tag bg-hill text-white" style="--d:390ms">SPIRITO DI COMUNITÀ:</span>
+              <span class="appear appear--pop hl-tag bg-cobalt text-white" style="--d:460ms">VIVI CAVAGLIO TUTTO L’ANNO.</span>
             </p>
           </div>
 
-          <div class="relative z-10 mt-6 pt-5 border-t border-white/20 flex flex-wrap items-center justify-between gap-3">
+          <div class="relative z-10 mt-7 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 appear appear--soft" style="--d:520ms">
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-              <span class="sticker-badge rotate-2 bg-sun text-ink text-xs font-extrabold uppercase px-3.5 py-2 rounded-2xl text-center leading-tight">
+              <span class="sticker-badge rotate-2 bg-sun text-ink text-[11px] font-extrabold uppercase px-3 py-1.5 rounded-2xl text-center leading-tight">
                 Colline<br>Novaresi
               </span>
-              <span class="sticker-badge -rotate-2 bg-hill text-white text-xs font-extrabold uppercase px-3.5 py-2 rounded-2xl text-center leading-tight">
+              <span class="sticker-badge -rotate-2 bg-hill text-white text-[11px] font-extrabold uppercase px-3 py-1.5 rounded-2xl text-center leading-tight">
                 Città<br>del Vino
               </span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <a href="eventi.html?filtro=2027" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow transition">
-                Scopri il Programma 2027 →
+              <a href="eventi.html?filtro=2027" class="group btn-press btn-physical min-h-[44px] inline-flex items-center justify-center gap-2 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wider pl-4 pr-2 py-2 rounded-full">
+                <span>Programma 2027</span>
+                <span class="btn-arrow-chip bg-ink text-sun" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
               </a>
-              <a href="eventi.html" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow transition">
-                Scopri gli Eventi →
+              <a href="eventi.html" class="btn-press btn-physical min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-white hover:bg-sun text-ink font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full">
+                <span>Eventi</span>
+                <span class="arrow-nudge">→</span>
               </a>
             </div>
           </div>
         </div>
 
         <!-- Colonna Destra: Evento in Primo Piano (Calcolato Dinamicamente) -->
-        <div id="hero-event-card" class="lg:col-span-6 bg-gradient-to-br from-[#233D2C] via-[#2F593D] to-[#18191C] text-white p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[440px]">
+        <div id="hero-event-card" class="appear appear--soft lg:col-span-6 bg-gradient-to-br from-[#1C3326] via-[#264935] to-[#141518] text-white p-6 sm:p-10 lg:p-12 relative overflow-hidden flex flex-col justify-between min-h-[460px] sm:min-h-[510px]" style="--d:220ms">
           <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
-            <span class="bg-hill text-white text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider shadow">
+            <span class="sticker-badge -rotate-1 bg-hill text-white text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider">
               Vigilia di Natale • 2026
             </span>
-            <div id="hero-countdown" class="bg-ink/75 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-sun tabular-nums shadow">
-              Countdown: --g --h --m --s
+            <div id="hero-countdown" class="liquid-glass liquid-glass--dark px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold text-sun tabular-nums">
+              Mancano --g --h --m --s
             </div>
           </div>
 
-          <div class="relative z-10 my-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-7 space-y-3">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun tabular-nums">
+          <div class="relative z-10 my-6 liquid-glass rounded-3xl p-5 sm:p-7 space-y-3.5">
+            <div class="flex flex-wrap items-center gap-2 font-mono-label text-[11px] text-sun tabular-nums">
               <span>Giovedì 24 Dicembre 2026</span>
-              <span>•</span>
+              <span class="opacity-50">/</span>
               <span>Dopo la messa della vigilia</span>
             </div>
-            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-none">
+            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-[0.98]">
               AUGURI DI NATALE
             </h2>
-            <p class="text-sm text-white/90 leading-relaxed">
+            <p class="text-sm text-white/90 leading-relaxed max-w-md">
               Vin brulé e auguri di Natale dopo la messa della vigilia.
             </p>
             <div class="flex flex-wrap gap-2 pt-1 tabular-nums">
-              <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">Cavaglio d'Agogna</span>
-              <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">Senza Prenotazione</span>
+              <span class="bg-white/12 border border-white/15 px-3 py-1 rounded-full text-xs font-bold">Cavaglio d'Agogna</span>
+              <span class="bg-white/12 border border-white/15 px-3 py-1 rounded-full text-xs font-bold">Senza Prenotazione</span>
             </div>
           </div>
 
           <div class="relative z-10 flex flex-wrap items-center gap-2.5">
-            <div class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-hill text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-md">
+            <div class="flex-1 sm:flex-none min-h-[46px] inline-flex items-center justify-center gap-2 bg-hill text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-md">
               Ingresso Libero
             </div>
-            <button onclick="window.openEventDetail('vigilia-2026')" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full transition">
+            <button onclick="window.openEventDetail('vigilia-2026')" class="btn-press btn-physical min-h-[46px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full">
               Programma & Menù
             </button>
-            <button onclick="window.shareEvent('vigilia-2026')" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 transition" title="Condividi evento" aria-label="Condividi Auguri di Natale">
+            <button onclick="window.shareEvent('vigilia-2026')" class="btn-press liquid-glass min-w-[46px] min-h-[46px] inline-flex items-center justify-center p-3 rounded-full text-white hover:bg-white/25" title="Condividi evento" aria-label="Condividi Auguri di Natale">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
             </button>
           </div>
@@ -218,81 +226,92 @@
     </div>
 
     <!-- WIDGET METEO & ACCESSO CAVAGLIO UTILE -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch" data-stagger="90">
         <!-- Widget Meteo in Tempo Reale -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-ink/10 shadow-sm flex flex-col justify-between gap-4">
+        <div data-reveal class="lg:col-span-7 proloco-card rounded-[2rem] p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 bg-cobalt-light text-cobalt text-[11px] font-extrabold uppercase px-3 py-1 rounded-full">
-                <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 bg-cobalt-light text-cobalt font-mono-label text-[10px] px-3 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-cobalt animate-pulse"></span>
                 Meteo Cavaglio d'Agogna
               </span>
-              <span id="weather-updated" class="text-[11px] font-semibold text-ink/50 tabular-nums">Live • Colline Novaresi</span>
+              <span id="weather-updated" class="font-mono-label text-[10px] text-ink/45 tabular-nums">Live • Colline Novaresi</span>
             </div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-ink/50">Oggi & Weekend</span>
+            <span class="font-mono-label text-[10px] text-ink/45">Oggi & Weekend</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center tabular-nums">
-            <div class="sm:col-span-5 bg-paper rounded-2xl p-4 border border-ink/10 flex items-center gap-3.5">
-              <div id="weather-now-icon" class="text-4xl leading-none select-none">⛅</div>
-              <div>
+            <div class="sm:col-span-5 bg-paper rounded-2xl p-4 border border-ink/8 flex items-center gap-3.5">
+              <div id="weather-now-icon" class="shrink-0 flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-ink/8 shadow-sm">
+                <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.5" r="3" stroke="#F59E0B" fill="#FFD426" fill-opacity="0.35"/><path d="M7.5 19h9.5a3.5 3.5 0 0 0 .4-6.98A4.8 4.8 0 0 0 8 11.4a3.6 3.6 0 0 0-.5 7.6Z" fill="#FFFFFF"/></svg>
+              </div>
+              <div class="min-w-0">
                 <div class="flex items-baseline gap-1.5">
-                  <span id="weather-now-temp" class="font-display text-4xl text-ink">--°</span>
-                  <span class="text-xs font-bold text-ink/60">adesso</span>
+                  <span id="weather-now-temp" class="font-display text-4xl text-ink leading-none">--°</span>
+                  <span class="text-xs font-bold text-ink/55">adesso</span>
                 </div>
-                <p id="weather-now-desc" class="text-xs font-extrabold text-cobalt mt-0.5">Caricamento meteo...</p>
-                <p id="weather-now-extra" class="text-[11px] text-ink/65 mt-0.5">Vento -- km/h • Umidità --%</p>
+                <p id="weather-now-desc" class="text-xs font-extrabold text-cobalt mt-1 truncate">Caricamento meteo...</p>
+                <p id="weather-now-extra" class="text-[11px] text-ink/60 mt-0.5 truncate">Vento -- km/h • Umidità --%</p>
               </div>
             </div>
 
             <div id="weather-weekend-grid" class="sm:col-span-7 grid grid-cols-2 gap-3">
-              <div class="bg-paper rounded-2xl p-3.5 border border-ink/10">
-                <span class="block text-[10px] font-extrabold uppercase text-ink/50">Sabato</span>
-                <div class="flex items-center justify-between mt-1">
-                  <span class="text-2xl">☀️</span>
-                  <span class="font-display text-xl text-ink">--° / --°</span>
+              <div class="bg-paper rounded-2xl p-3.5 border border-ink/8">
+                <span class="block font-mono-label text-[10px] text-ink/45">Sabato</span>
+                <div class="flex items-center justify-between mt-2">
+                  <svg class="w-7 h-7 text-[#F59E0B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity="0.22"/></svg>
+                  <span class="font-display text-2xl text-ink leading-none">--° / --°</span>
                 </div>
-                <span class="block text-[11px] font-semibold text-ink/70 mt-1">Tendenza weekend</span>
+                <span class="block text-[11px] font-semibold text-ink/70 mt-1.5">Tendenza weekend</span>
               </div>
-              <div class="bg-paper rounded-2xl p-3.5 border border-ink/10">
-                <span class="block text-[10px] font-extrabold uppercase text-ink/50">Domenica</span>
-                <div class="flex items-center justify-between mt-1">
-                  <span class="text-2xl">⛅</span>
-                  <span class="font-display text-xl text-ink">--° / --°</span>
+              <div class="bg-paper rounded-2xl p-3.5 border border-ink/8">
+                <span class="block font-mono-label text-[10px] text-ink/45">Domenica</span>
+                <div class="flex items-center justify-between mt-2">
+                  <svg class="w-7 h-7 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 18.5h10.2a3.8 3.8 0 0 0 .5-7.56A5.2 5.2 0 0 0 7.6 10a4.2 4.2 0 0 0-.6 8.5Z"/></svg>
+                  <span class="font-display text-2xl text-ink leading-none">--° / --°</span>
                 </div>
-                <span class="block text-[11px] font-semibold text-ink/70 mt-1">Tendenza weekend</span>
+                <span class="block text-[11px] font-semibold text-ink/70 mt-1.5">Tendenza weekend</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Bacheca Cavaglio Utile -->
-        <div class="lg:col-span-5 bg-hill text-ink rounded-3xl p-5 sm:p-6 border border-ink/10 shadow-sm flex flex-col justify-between gap-4">
+        <div data-reveal class="lg:col-span-5 bg-hill text-ink rounded-[2rem] p-5 sm:p-6 border border-ink/10 shadow-[0_12px_30px_-10px_rgba(79,143,51,0.35)] flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="inline-block bg-ink text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">
+              <span class="inline-block bg-ink text-white font-mono-label text-[10px] px-3 py-1 rounded-full mb-2">
                 Bacheca Pratica
               </span>
               <h2 class="font-display text-3xl uppercase text-ink leading-none">CAVAGLIO UTILE</h2>
             </div>
-            <a href="cavaglio-utile.html" class="btn-press min-h-[44px] inline-flex items-center bg-white hover:bg-sun text-ink font-extrabold text-xs uppercase px-4 py-2.5 rounded-full shadow-sm transition shrink-0">
-              Apri Bacheca →
+            <a href="cavaglio-utile.html" class="group btn-press btn-physical min-h-[42px] inline-flex items-center gap-2 bg-white hover:bg-sun text-ink font-extrabold text-xs uppercase pl-4 pr-2 py-1.5 rounded-full shrink-0">
+              <span>Apri</span>
+              <span class="btn-arrow-chip bg-ink text-white" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </span>
             </a>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 text-left">
-            <a href="cavaglio-utile.html#farmacie" class="btn-press min-h-[44px] bg-white/95 hover:bg-white rounded-2xl p-3 border border-ink/10 transition flex flex-col justify-between">
-              <span class="text-xl">💊</span>
-              <span class="text-[11px] font-extrabold text-ink leading-tight mt-2">Farmacie di Turno</span>
+          <div class="grid grid-cols-3 gap-2.5 text-left">
+            <a href="cavaglio-utile.html#farmacie" class="group btn-press min-h-[44px] bg-white/95 hover:bg-white rounded-2xl p-3 border border-ink/10 shadow-sm flex flex-col justify-between gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-hill-light text-hill-dark group-hover:bg-ink group-hover:text-white transition flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12M6 12h12"/></svg>
+              </span>
+              <span class="text-[11px] font-extrabold text-ink leading-tight">Farmacie di Turno</span>
             </a>
-            <a href="cavaglio-utile.html#rifiuti" class="btn-press min-h-[44px] bg-white/95 hover:bg-white rounded-2xl p-3 border border-ink/10 transition flex flex-col justify-between">
-              <span class="text-xl">♻️</span>
-              <span class="text-[11px] font-extrabold text-ink leading-tight mt-2">Raccolta Rifiuti</span>
+            <a href="cavaglio-utile.html#rifiuti" class="group btn-press min-h-[44px] bg-white/95 hover:bg-white rounded-2xl p-3 border border-ink/10 shadow-sm flex flex-col justify-between gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-cobalt-light text-cobalt group-hover:bg-ink group-hover:text-white transition flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </span>
+              <span class="text-[11px] font-extrabold text-ink leading-tight">Raccolta Rifiuti</span>
             </a>
-            <a href="cavaglio-utile.html#emergenze" class="btn-press min-h-[44px] bg-white/95 hover:bg-white rounded-2xl p-3 border border-ink/10 transition flex flex-col justify-between">
-              <span class="text-xl">📞</span>
-              <span class="text-[11px] font-extrabold text-ink leading-tight mt-2">Numeri Utili</span>
+            <a href="cavaglio-utile.html#emergenze" class="group btn-press min-h-[44px] bg-white/95 hover:bg-white rounded-2xl p-3 border border-ink/10 shadow-sm flex flex-col justify-between gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-coral-light text-coral group-hover:bg-ink group-hover:text-white transition flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </span>
+              <span class="text-[11px] font-extrabold text-ink leading-tight">Numeri Utili</span>
             </a>
           </div>
         </div>
@@ -300,129 +319,155 @@
     </div>
 
     <!-- SEZIONE BLU COBALTO: PROSSIMI APPUNTAMENTI (CARICATI DA data/eventi.js) -->
-    <div class="w-full bg-cobalt py-16 sm:py-20 px-4 sm:px-6 relative overflow-hidden">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+    <section class="w-full bg-cobalt rounded-t-[2.25rem] sm:rounded-t-[3rem] py-16 sm:py-22 px-4 sm:px-6 relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.16),transparent_70%)]"></div>
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-5">
           <div>
-            <span class="inline-block bg-sun text-ink text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-2 tabular-nums">
-              In Evidenza • Stagione 2026–2027
-            </span>
-            <h2 class="font-display text-4xl sm:text-6xl uppercase text-white tracking-wide leading-none">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <span class="font-mono-label text-[11px] text-sun/90">01 / CALENDARIO</span>
+              <span class="w-8 h-px bg-white/30" aria-hidden="true"></span>
+              <span class="inline-block bg-sun text-ink text-[11px] font-extrabold uppercase px-3 py-0.5 rounded-full tabular-nums">
+                Stagione 2026–2027
+              </span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-6xl uppercase text-white tracking-wide leading-[0.95]">
               PROSSIMI APPUNTAMENTI
             </h2>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-            <a href="eventi.html?filtro=2027" class="btn-press min-h-[44px] inline-flex items-center gap-2 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-full shadow transition tabular-nums">
-              Scopri il Programma 2027 →
+            <a href="eventi.html?filtro=2027" class="group btn-press btn-physical min-h-[46px] inline-flex items-center gap-2.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider pl-5 pr-2.5 py-2 rounded-full tabular-nums">
+              <span>Scopri il Programma 2027</span>
+              <span class="btn-arrow-chip bg-ink text-sun" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </span>
             </a>
-            <a href="eventi.html" class="btn-press min-h-[44px] inline-flex items-center gap-2 bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-full shadow transition tabular-nums">
-              Tutti gli Eventi in Programma →
+            <a href="eventi.html" class="btn-press btn-physical min-h-[46px] inline-flex items-center gap-1.5 bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-full tabular-nums">
+              <span>Tutti gli Eventi</span>
+              <span class="arrow-nudge">→</span>
             </a>
           </div>
         </div>
 
         <!-- Griglia primi 3 eventi (popolata da events.js) -->
-        <div id="home-events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7 pb-4"></div>
+        <div id="home-events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7 pb-6"></div>
       </div>
-    </div>
+    </section>
 
     <!-- RUBRICHE DEL PAESE IN VETRINA -->
-    <div class="w-full bg-paper py-16 sm:py-20 px-4 sm:px-6 border-t border-ink/10">
-      <div class="max-w-7xl mx-auto space-y-10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <section class="w-full bg-paper py-18 sm:py-24 px-4 sm:px-6 border-t border-ink/8">
+      <div class="max-w-7xl mx-auto space-y-11">
+        <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div>
-            <span class="inline-block bg-coral text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-2">
-              Cultura, Cucina & Memoria
-            </span>
-            <h2 class="font-display text-4xl sm:text-6xl uppercase text-ink tracking-wide leading-none">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <span class="font-mono-label text-[11px] text-coral">02 / GAZZETTINO</span>
+              <span class="w-8 h-px bg-ink/20" aria-hidden="true"></span>
+              <span class="inline-block bg-coral text-white text-[11px] font-extrabold uppercase px-3 py-0.5 rounded-full">
+                Cultura, Cucina & Memoria
+              </span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-6xl uppercase text-ink tracking-wide leading-[0.95]">
               LE RUBRICHE DI CAVAGLIO
             </h2>
           </div>
-          <a href="rubriche.html" class="btn-press min-h-[44px] inline-flex items-center gap-2 bg-ink hover:bg-cobalt text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3.5 rounded-full shadow transition self-start sm:self-auto">
-            Sfoglia il Gazzettino Completo →
+          <a href="rubriche.html" class="group btn-press btn-physical min-h-[46px] inline-flex items-center gap-2.5 bg-ink hover:bg-cobalt text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider pl-5 pr-2.5 py-2 rounded-full self-start sm:self-auto">
+            <span>Sfoglia il Gazzettino</span>
+            <span class="btn-arrow-chip bg-white text-ink" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" data-stagger="90">
           <!-- Card 1: A Tavola -->
-          <article class="bg-white rounded-3xl p-6 border border-ink/10 shadow-sm flex flex-col justify-between gap-5">
-            <div class="space-y-3">
+          <article data-reveal class="proloco-card rounded-[1.75rem] p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-3.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="sticker-badge -rotate-1 bg-coral text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
                   Cucina & Sommelier
                 </span>
-                <span class="text-xs font-extrabold text-ink/50">Mese in corso</span>
+                <span class="font-mono-label text-[10px] text-ink/45">01 · Mese in corso</span>
               </div>
               <h3 class="font-display text-3xl uppercase text-ink leading-tight">A Tavola con la Pro Loco</h3>
               <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
                 La ricetta del Cuoco: <strong>Paniscia Novarese della Tradizione</strong> con riso Carnaroli, verza brinata e salam d'la duja, in abbinamento al <strong>Ghemme DOCG & Vespolina</strong> consigliati dalla Sommelier.
               </p>
             </div>
-            <a href="rubriche.html#cucina" class="btn-press min-h-[44px] w-full bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-full transition flex items-center justify-center text-center">
-              Leggi Ricetta & Abbinamento Vino →
+            <a href="rubriche.html#cucina" class="btn-press min-h-[44px] w-full bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-full flex items-center justify-center gap-1.5 text-center">
+              <span>Leggi Ricetta & Abbinamento</span>
+              <span class="arrow-nudge">→</span>
             </a>
           </article>
 
           <!-- Card 2: Storia e Cultura -->
-          <article class="bg-white rounded-3xl p-6 border border-ink/10 shadow-sm flex flex-col justify-between gap-5">
-            <div class="space-y-3">
+          <article data-reveal class="proloco-card rounded-[1.75rem] p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-3.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="sticker-badge rotate-1 bg-cobalt text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
                   Memoria & Dialetto
                 </span>
-                <span class="text-xs font-extrabold text-ink/50">Uscita settimanale</span>
+                <span class="font-mono-label text-[10px] text-ink/45">02 · Settimanale</span>
               </div>
               <h3 class="font-display text-3xl uppercase text-ink leading-tight">Storia e Cultura</h3>
               <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
                 Le usanze contadine tra i filari dell'Agogna, la tradizione della <em>brena</em> e la pillola di dialetto: <em>“Chi ga 'l vin bon in cà, tuti i amis i ghe van a truvà”</em>.
               </p>
             </div>
-            <a href="rubriche.html#storia" class="btn-press min-h-[44px] w-full bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-full transition flex items-center justify-center text-center">
-              Scopri le Pillole Storiche →
+            <a href="rubriche.html#storia" class="btn-press min-h-[44px] w-full bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-full flex items-center justify-center gap-1.5 text-center">
+              <span>Scopri le Pillole Storiche</span>
+              <span class="arrow-nudge">→</span>
             </a>
           </article>
 
           <!-- Card 3: La Foto del Mese -->
-          <article class="bg-white rounded-3xl p-6 border border-ink/10 shadow-sm flex flex-col justify-between gap-5">
-            <div class="space-y-3">
+          <article data-reveal class="proloco-card rounded-[1.75rem] p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-3.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="sticker-badge -rotate-1 bg-hill text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
                   Scatto dei Cittadini
                 </span>
-                <span class="text-xs font-extrabold text-ink/50">Partecipa via email</span>
+                <span class="font-mono-label text-[10px] text-ink/45">03 · Partecipa</span>
               </div>
               <h3 class="font-display text-3xl uppercase text-ink leading-tight">La Foto del Mese</h3>
               <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
                 Lo scorcio più suggestivo scelto tra quelli inviati dagli abitanti. Invia anche tu la tua fotografia di Cavaglio d'Agogna via email per vederla pubblicata sul sito!
               </p>
             </div>
-            <a href="rubriche.html#fotodelmese" class="btn-press min-h-[44px] w-full bg-hill hover:bg-hill-dark text-white font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-full transition flex items-center justify-center text-center">
-              Guarda lo Scatto & Invia la Tua Foto →
+            <a href="rubriche.html#fotodelmese" class="btn-press min-h-[44px] w-full bg-hill hover:bg-hill-dark text-white font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-full flex items-center justify-center gap-1.5 text-center">
+              <span>Guarda & Invia la Tua Foto</span>
+              <span class="arrow-nudge">→</span>
             </a>
           </article>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- SEZIONE: I 3 ALBUM FOTOGRAFICI PIÙ RECENTI -->
-    <div class="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 border-t border-ink/10">
-      <div class="max-w-7xl mx-auto space-y-10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <!-- SEZIONE: I 3 ALBUM FOTOGRAFICI PIÙ RECENTI & SOSTIENI LA PRO LOCO -->
+    <section class="w-full bg-white rounded-t-[2.25rem] sm:rounded-t-[3rem] py-18 sm:py-24 px-4 sm:px-6 border-t border-ink/8">
+      <div class="max-w-7xl mx-auto space-y-12">
+        <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div>
-            <span class="inline-block bg-coral text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-2">
-              Archivio Fotografico
-            </span>
-            <h2 class="font-display text-4xl sm:text-5xl uppercase text-ink tracking-wide leading-none">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <span class="font-mono-label text-[11px] text-coral">03 / ARCHIVIO</span>
+              <span class="w-8 h-px bg-ink/20" aria-hidden="true"></span>
+              <span class="inline-block bg-coral text-white text-[11px] font-extrabold uppercase px-3 py-0.5 rounded-full">
+                Archivio Fotografico
+              </span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-5xl uppercase text-ink tracking-wide leading-[0.95]">
               ULTIMI ALBUM FOTOGRAFICI
             </h2>
           </div>
-          <a href="foto.html" class="btn-press min-h-[44px] inline-flex items-center gap-2 bg-paper hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-full border border-ink/15 shadow-sm transition self-start sm:self-auto">
-            Sfoglia Tutti gli Album →
+          <a href="foto.html" class="group btn-press btn-physical min-h-[46px] inline-flex items-center gap-2.5 bg-paper hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider pl-5 pr-2.5 py-2 rounded-full border border-ink/12 self-start sm:self-auto">
+            <span>Sfoglia Tutti gli Album</span>
+            <span class="btn-arrow-chip bg-ink text-white" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
           </a>
         </div>
 
-        <div id="home-photo-albums-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <a href="foto.html?album=castagnata-2026" class="btn-press group text-left rounded-3xl p-6 bg-gradient-to-br from-[#6B2A14] to-coral text-white flex flex-col justify-between min-h-[190px] shadow-md hover:-translate-y-1 transition">
+        <div id="home-photo-albums-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a href="foto.html?album=castagnata-2026" class="btn-press group text-left rounded-[1.75rem] p-6 bg-gradient-to-br from-[#6B2A14] to-coral text-white flex flex-col justify-between min-h-[220px] shadow-md hover:-translate-y-1 transition">
             <span class="sticker-badge rotate-2 self-start bg-sun text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
               39 Fotografie
             </span>
@@ -432,7 +477,7 @@
             </div>
           </a>
 
-          <a href="foto.html?album=oktoberfest-2026" class="btn-press group text-left rounded-3xl p-6 bg-gradient-to-br from-[#1B4965] to-cobalt text-white flex flex-col justify-between min-h-[190px] shadow-md hover:-translate-y-1 transition">
+          <a href="foto.html?album=oktoberfest-2026" class="btn-press group text-left rounded-[1.75rem] p-6 bg-gradient-to-br from-[#1B4965] to-cobalt text-white flex flex-col justify-between min-h-[220px] shadow-md hover:-translate-y-1 transition">
             <span class="sticker-badge -rotate-2 self-start bg-white text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
               79 Fotografie
             </span>
@@ -442,7 +487,7 @@
             </div>
           </a>
 
-          <a href="foto.html?album=cavaglio-stelle-2026" class="btn-press group text-left rounded-3xl p-6 bg-gradient-to-br from-[#1D37CC] to-hill-dark text-white flex flex-col justify-between min-h-[190px] shadow-md hover:-translate-y-1 transition">
+          <a href="foto.html?album=cavaglio-stelle-2026" class="btn-press group text-left rounded-[1.75rem] p-6 bg-gradient-to-br from-[#1D37CC] to-hill-dark text-white flex flex-col justify-between min-h-[220px] shadow-md hover:-translate-y-1 transition">
             <span class="sticker-badge rotate-2 self-start bg-sun text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
               789 Fotografie
             </span>
@@ -454,44 +499,53 @@
         </div>
 
         <!-- BACHECA SOSTIENI LA PRO LOCO & 5x1000 -->
-        <div class="bg-paper rounded-3xl p-6 sm:p-8 border border-ink/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-5 space-y-3">
-            <span class="inline-block bg-hill text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full">
-              Area Soci & 5×1000
-            </span>
-            <h3 class="font-display text-3xl sm:text-4xl uppercase text-ink leading-tight">
+        <div data-reveal class="bg-paper rounded-[2rem] p-6 sm:p-9 border border-ink/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3.5">
+            <div class="flex items-center gap-2">
+              <span class="font-mono-label text-[10px] text-hill-dark">04 / COMUNITÀ</span>
+              <span class="inline-block bg-hill text-white text-[11px] font-extrabold uppercase px-3 py-0.5 rounded-full">
+                Area Soci & 5×1000
+              </span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl uppercase text-ink leading-[1.02]">
               Sostieni la Pro Loco di Cavaglio d'Agogna
             </h3>
             <p class="text-sm text-ink/75 leading-relaxed">
               Dona il <strong>5×1000</strong> nella tua dichiarazione dei redditi a costo zero per sostenere le iniziative ricreative, sociali e culturali del paese.
             </p>
             <div class="flex flex-wrap gap-2.5 pt-2">
-              <a href="soci.html" class="btn-press min-h-[44px] inline-flex items-center bg-ink hover:bg-cobalt text-white font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-full transition">
-                Area Soci & Modulo Tesseramento →
+              <a href="soci.html" class="group btn-press btn-physical min-h-[44px] inline-flex items-center gap-2 bg-ink hover:bg-cobalt text-white font-extrabold text-xs uppercase tracking-wider pl-5 pr-2.5 py-2 rounded-full">
+                <span>Area Soci & Tessera</span>
+                <span class="btn-arrow-chip bg-white text-ink" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
               </a>
-              <a href="chi-siamo.html" class="btn-press min-h-[44px] inline-flex items-center bg-white hover:bg-sun text-ink font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-full border border-ink/15 transition">
+              <a href="chi-siamo.html" class="btn-press min-h-[44px] inline-flex items-center bg-white hover:bg-sun text-ink font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-full border border-ink/12">
                 Chi Siamo & Direttivo
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-ink/10 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-cobalt">Bacheca Sociale</span>
-              <a href="soci.html" class="min-h-[44px] inline-flex items-center text-xs font-bold underline hover:text-cobalt">Tutti i dettagli →</a>
+          <div class="lg:col-span-7 proloco-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-ink/8 pb-3">
+              <span class="font-mono-label text-[11px] text-cobalt">Bacheca Sociale</span>
+              <a href="soci.html" class="min-h-[40px] inline-flex items-center gap-1 text-xs font-bold underline decoration-ink/30 underline-offset-4 hover:text-cobalt">
+                <span>Tutti i dettagli</span>
+                <span class="arrow-nudge">→</span>
+              </a>
             </div>
             <div class="divide-y divide-ink/10">
-              <div class="pb-3.5">
-                <span class="text-[11px] font-extrabold uppercase text-coral">Convocazione Istituzionale</span>
-                <h4 class="font-bold text-ink text-sm sm:text-base mt-0.5">Assemblea dei Soci – Martedì 15 Dicembre</h4>
+              <div class="pb-4">
+                <span class="font-mono-label text-[10px] text-coral">Convocazione Istituzionale</span>
+                <h4 class="font-bold text-ink text-sm sm:text-base mt-1">Assemblea dei Soci – Martedì 15 Dicembre</h4>
                 <p class="text-xs text-ink/70 mt-1 tabular-nums">Prima convocazione ore <strong>19:45</strong> | Seconda convocazione ore <strong>21:00</strong>.</p>
               </div>
-              <div class="pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span class="text-[11px] font-extrabold uppercase text-hill-dark">5×1000 Dichiarazione dei Redditi</span>
-                  <h4 class="font-bold text-ink text-sm mt-0.5">Codice Fiscale: <span class="font-mono text-cobalt tabular-nums">91004540034</span></h4>
+                  <span class="font-mono-label text-[10px] text-hill-dark">5×1000 Dichiarazione dei Redditi</span>
+                  <h4 class="font-bold text-ink text-sm mt-1">Codice Fiscale: <span class="font-mono text-cobalt tabular-nums text-base font-extrabold">91004540034</span></h4>
                 </div>
-                <button onclick="window.copyCF()" class="btn-press min-h-[44px] bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase px-4 py-2.5 rounded-full transition shrink-0 self-start sm:self-auto">
+                <button onclick="window.copyCF()" class="btn-press btn-physical min-h-[44px] bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase px-5 py-2.5 rounded-full shrink-0 self-start sm:self-auto">
                   Copia Codice Fiscale
                 </button>
               </div>
@@ -499,19 +553,19 @@
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- MODAL DETTAGLI LOCANDINA EVENTO (CONDIVISO) -->
   <div id="detail-modal" onclick="if(event.target===this) window.closeModal('detail-modal')" class="fixed inset-0 z-50 hidden bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-ink/10 max-h-[90vh] overflow-y-auto">
+    <div class="modal-panel-animate bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-ink/10 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between border-b border-ink/10 pb-4 mb-5 gap-4">
         <div>
           <span id="det-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase bg-sun text-ink mb-1">Evento</span>
           <h3 id="det-title" class="font-display text-3xl sm:text-4xl uppercase text-ink">Titolo Evento</h3>
           <p id="det-meta" class="text-xs sm:text-sm text-ink/65 font-bold mt-1 tabular-nums">Data • Luogo</p>
         </div>
-        <button onclick="window.closeModal('detail-modal')" class="btn-press p-2 rounded-full bg-paper hover:bg-ink/10 text-ink shrink-0 transition" aria-label="Chiudi">
+        <button onclick="window.closeModal('detail-modal')" class="btn-press p-2 rounded-full bg-paper hover:bg-ink hover:text-white text-ink shrink-0 transition" aria-label="Chiudi">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>

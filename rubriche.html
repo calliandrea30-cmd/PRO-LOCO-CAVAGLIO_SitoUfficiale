@@ -27,6 +27,8 @@
   <meta name="twitter:image" content="https://calliandrea30-cmd.github.io/PRO-LOCO-CAVAGLIO_SitoUfficiale/assets/og-logo-proloco.png" />
 
   <!-- Tailwind CSS & Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -37,12 +39,13 @@
             cobalt: { DEFAULT: '#2A4BFF', dark: '#1D37CC', light: '#E8EDFF' },
             sun: { DEFAULT: '#FFD426', dark: '#E5B800', light: '#FFF8D6' },
             coral: { DEFAULT: '#FF5A26', dark: '#E04312', light: '#FFE8E0' },
-            paper: { DEFAULT: '#F4F4F1', dark: '#E8E8E3' },
-            ink: { DEFAULT: '#18191C', soft: '#3A3D45' }
+            paper: { DEFAULT: '#F5F3EE', dark: '#EAE7DF' },
+            ink: { DEFAULT: '#141518', soft: '#3A3D45' }
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Anton"', 'sans-serif']
+            display: ['"Anton"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
           }
         }
       }
@@ -76,17 +79,17 @@
     <!-- TESTATA EDITORIALE (STILE GAZZETTINO LOCALE STAMPATO) -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
       <div class="editorial-masthead py-5 px-2 text-center space-y-2">
-        <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-widest text-ink/60 border-b border-ink/15 pb-2 px-2">
+        <div class="appear appear--soft flex items-center justify-between font-mono-label text-[10px] text-ink/60 border-b border-ink/15 pb-2 px-2" style="--d:60ms">
           <span>Edizione Periodica Locale</span>
           <span class="hidden sm:inline">Cavaglio d'Agogna • Colline Novaresi</span>
           <span>Autunno / Inverno 2026</span>
         </div>
 
-        <h1 class="font-display text-4xl sm:text-7xl uppercase text-ink tracking-tight py-2">
+        <h1 class="appear appear--blur font-display text-4xl sm:text-7xl uppercase text-ink tracking-tight py-2 leading-[0.95]" style="--d:140ms">
           LE RUBRICHE DI CAVAGLIO
         </h1>
 
-        <div class="flex items-center justify-between text-[11px] font-semibold text-ink/70 border-t border-ink/15 pt-2 px-2">
+        <div class="appear appear--soft flex items-center justify-between text-[11px] font-semibold text-ink/70 border-t border-ink/15 pt-2 px-2" style="--d:220ms">
           <span>A cura del Cuoco, della Sommelier e dei Cittadini</span>
           <span>Diffusione gratuita per la Comunità</span>
         </div>
@@ -104,9 +107,9 @@
       </div>
 
       <!-- Griglia Asimmetrica Affiancata -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch" data-stagger="90">
         <!-- Sinistra: Scheda Ricetta Stampata del Cuoco -->
-        <article class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-ink/15 shadow-sm flex flex-col justify-between space-y-6">
+        <article data-reveal class="lg:col-span-7 proloco-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 pb-3">
               <span class="bg-sun text-ink text-[11px] font-black uppercase px-3 py-1 rounded-full">
@@ -166,7 +169,7 @@
         </article>
 
         <!-- Destra: Scheda Degustazione Sommelier (Fondo Bordeaux Elegante) -->
-        <article class="lg:col-span-5 bg-gradient-to-br from-[#3D0C16] via-[#541421] to-[#1E050A] text-white rounded-3xl p-6 sm:p-8 border border-white/10 shadow-md flex flex-col justify-between space-y-6">
+        <article data-reveal class="lg:col-span-5 bg-gradient-to-br from-[#3D0C16] via-[#541421] to-[#1E050A] text-white rounded-3xl p-6 sm:p-8 border border-white/10 shadow-lg flex flex-col justify-between space-y-6">
           <div class="space-y-5">
             <div class="flex items-center justify-between border-b border-white/15 pb-3">
               <span class="bg-sun text-ink text-[11px] font-black uppercase px-3 py-1 rounded-full">
@@ -219,8 +222,8 @@
     </section>
 
     <!-- SEZIONE 2: CAVAGLIO STORIA E CULTURA (ARTICOLO SU DUE COLONNE CON CAPOLETTERA) -->
-    <section id="storia" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-ink/15 shadow-sm space-y-6">
+    <section id="storia" data-reveal class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="proloco-card rounded-3xl p-6 sm:p-10 space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-cobalt">Memorie del Borgo</span>
@@ -289,8 +292,9 @@
               </p>
             </div>
 
-            <div class="bg-white/80 rounded-2xl p-3 border border-sun/60 text-[11px] text-ink/70">
-              💡 Ogni settimana una nuova espressione del dialetto cavagliese per mantenere vivo il lessico delle nostre origini.
+            <div class="bg-white/85 rounded-2xl p-3.5 border border-sun/60 text-[11px] text-ink/75 flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-coral mt-1.5 shrink-0" aria-hidden="true"></span>
+              <span>Ogni settimana una nuova espressione del dialetto cavagliese per mantenere vivo il lessico delle nostre origini.</span>
             </div>
           </div>
         </div>
@@ -298,8 +302,8 @@
     </section>
 
     <!-- SEZIONE 3: LA FOTO DEL MESE (CORNICE STILE POLAROID & BOX INVIO EMAIL) -->
-    <section id="fotodelmese" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 pb-16">
-      <div class="bg-ink text-white rounded-3xl p-6 sm:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <section id="fotodelmese" data-reveal class="max-w-7xl mx-auto px-4 sm:px-6 py-10 pb-16">
+      <div class="bg-[#141518] text-white rounded-[2rem] p-6 sm:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden">
         <!-- Sinistra: Testo descrittivo e Form invio Email -->
         <div class="lg:col-span-6 space-y-5">
           <span class="inline-block bg-hill text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full">

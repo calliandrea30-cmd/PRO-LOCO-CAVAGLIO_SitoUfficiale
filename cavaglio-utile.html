@@ -38,20 +38,24 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             display: ['"Anton"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
           colors: {
-            paper: '#F4F4F1',
-            ink: '#18191C',
+            paper: '#F5F3EE',
+            'paper-dark': '#EAE7DF',
+            ink: '#141518',
             'ink-soft': '#2B2C30',
             cobalt: '#2A4BFF',
-            'cobalt-dark': '#1C35BF',
-            'cobalt-light': '#E8ECFF',
+            'cobalt-dark': '#1D37CC',
+            'cobalt-light': '#E8EDFF',
             coral: '#FF5A26',
+            'coral-light': '#FFE8E0',
             sun: '#FFD426',
-            'sun-light': '#FFF9E5',
+            'sun-dark': '#E5B800',
+            'sun-light': '#FFF8D6',
             hill: '#6EB34E',
-            'hill-dark': '#4D8435',
-            'hill-light': '#EBF5E6',
+            'hill-dark': '#4F8F33',
+            'hill-light': '#E7F5E0',
           }
         }
       }
@@ -93,24 +97,25 @@
   <!-- Main Content -->
   <main class="flex-grow w-full">
     <!-- Hero Banner -->
-    <section class="bg-ink text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-ink/10">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <a href="index.html" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
+    <section class="bg-[#141518] text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-white/10 relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(110,179,78,0.16),transparent_70%)]"></div>
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="appear appear--soft flex flex-wrap items-center justify-between gap-3 mb-5" style="--d:40ms">
+          <a href="index.html" class="btn-press liquid-glass min-h-[44px] inline-flex items-center gap-1.5 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full hover:bg-white/20">
             ← Torna alla Home
           </a>
-          <button onclick="window.sharePage('Cavaglio Utile – Farmacie, Raccolta Rifiuti e Numeri di Emergenza')" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
+          <button onclick="window.sharePage('Cavaglio Utile – Farmacie, Raccolta Rifiuti e Numeri di Emergenza')" class="btn-press liquid-glass min-h-[44px] inline-flex items-center gap-1.5 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full hover:bg-white/20">
             Condividi Bacheca
           </button>
         </div>
         <div>
-          <span class="inline-block bg-hill text-ink text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-3">
+          <span class="appear appear--soft inline-block bg-hill text-ink font-mono-label text-[10px] px-3 py-1 rounded-full mb-3" style="--d:100ms">
             Servizi di Pubblica Utilità • Cavaglio d'Agogna (NO)
           </span>
-          <h1 class="font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">
+          <h1 class="appear appear--blur font-display text-4xl sm:text-6xl uppercase tracking-wide leading-[0.95]" style="--d:160ms">
             CAVAGLIO UTILE
           </h1>
-          <p class="text-sm sm:text-base text-white/80 max-w-2xl mt-3 font-medium">
+          <p class="appear appear--soft text-sm sm:text-base text-white/80 max-w-2xl mt-3 font-medium" style="--d:230ms">
             La bacheca rapida per i residenti e i visitatori: orari e turni delle farmacie della zona, promemoria settimanale della raccolta differenziata e numeri di emergenza.
           </p>
         </div>
@@ -119,7 +124,7 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
       <!-- 1. TURNI FARMACIE -->
-      <section id="farmacie" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-8 border border-ink/10 shadow-sm space-y-6">
+      <section id="farmacie" data-reveal class="scroll-mt-24 proloco-card rounded-3xl p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ink/10 pb-4">
           <div>
             <span class="inline-block bg-hill-light text-hill-dark text-[11px] font-extrabold uppercase px-3 py-1 rounded-full mb-1">
@@ -176,7 +181,7 @@
       </section>
 
       <!-- 2. RACCOLTA DIFFERENZIATA -->
-      <section id="rifiuti" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-8 border border-ink/10 shadow-sm space-y-6">
+      <section id="rifiuti" data-reveal class="scroll-mt-24 proloco-card rounded-3xl p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ink/10 pb-4">
           <div>
             <span class="inline-block bg-cobalt-light text-cobalt text-[11px] font-extrabold uppercase px-3 py-1 rounded-full mb-1">
@@ -243,7 +248,7 @@
       </section>
 
       <!-- 3. NUMERI UTILI & EMERGENZE (ESCLUSIVAMENTE 112, 116 117, COMUNE E CARABINIERI) -->
-      <section id="emergenze" class="scroll-mt-24 bg-ink text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+      <section id="emergenze" data-reveal class="scroll-mt-24 bg-[#141518] text-white rounded-[2rem] p-6 sm:p-8 shadow-xl space-y-6">
         <div>
           <span class="inline-block bg-coral text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded-full mb-2">
             Rubrica di Pubblica Utilità

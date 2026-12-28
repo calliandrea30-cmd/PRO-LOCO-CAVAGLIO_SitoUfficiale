@@ -27,6 +27,8 @@
   <meta name="twitter:image" content="https://calliandrea30-cmd.github.io/PRO-LOCO-CAVAGLIO_SitoUfficiale/assets/og-logo-proloco.png" />
 
   <!-- Tailwind CSS & Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -37,12 +39,13 @@
             cobalt: { DEFAULT: '#2A4BFF', dark: '#1D37CC', light: '#E8EDFF' },
             sun: { DEFAULT: '#FFD426', dark: '#E5B800', light: '#FFF8D6' },
             coral: { DEFAULT: '#FF5A26', dark: '#E04312', light: '#FFE8E0' },
-            paper: { DEFAULT: '#F4F4F1', dark: '#E8E8E3' },
-            ink: { DEFAULT: '#18191C', soft: '#3A3D45' }
+            paper: { DEFAULT: '#F5F3EE', dark: '#EAE7DF' },
+            ink: { DEFAULT: '#141518', soft: '#3A3D45' }
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Anton"', 'sans-serif']
+            display: ['"Anton"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
           }
         }
       }
@@ -74,21 +77,22 @@
 
   <main class="flex-grow w-full">
     <!-- HERO HEADER FOTO -->
-    <div class="bg-coral text-white py-12 sm:py-16 px-4 sm:px-6">
-      <div class="max-w-7xl mx-auto">
+    <div class="bg-coral text-white py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.18),transparent_70%)]"></div>
+      <div class="max-w-7xl mx-auto relative z-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span class="inline-block bg-sun text-ink text-xs font-extrabold uppercase px-3.5 py-1 rounded-full mb-3">
+            <span class="appear appear--soft inline-block bg-sun text-ink font-mono-label text-[10px] px-3.5 py-1 rounded-full mb-3" style="--d:60ms">
               Gallerie Fotografiche & Video
             </span>
-            <h1 class="font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">
+            <h1 class="appear appear--blur font-display text-4xl sm:text-6xl uppercase tracking-wide leading-[0.95]" style="--d:140ms">
               ARCHIVIO FOTO & VIDEO
             </h1>
-            <p class="text-sm sm:text-base text-white/90 max-w-2xl mt-3 leading-relaxed">
+            <p class="appear appear--soft text-sm sm:text-base text-white/92 max-w-2xl mt-3 leading-relaxed" style="--d:220ms">
               Esplora tutti i momenti più belli e le feste di Cavaglio d'Agogna: sfoglia le fotografie degli eventi, visualizza gli scatti a schermo intero e conserva i ricordi delle manifestazioni del paese.
             </p>
           </div>
-          <button onclick="window.sharePage('Archivio Foto & Video – Pro Loco Cavaglio d\'Agogna')" class="btn-press min-h-[44px] inline-flex items-center gap-2 bg-white hover:bg-sun text-ink text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3 rounded-full shadow transition self-start md:self-auto shrink-0">
+          <button onclick="window.sharePage('Archivio Foto & Video – Pro Loco Cavaglio d\'Agogna')" class="appear appear--soft btn-press btn-physical min-h-[44px] inline-flex items-center gap-2 bg-white hover:bg-sun text-ink text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3 rounded-full self-start md:self-auto shrink-0" style="--d:260ms">
             Condividi Album
           </button>
         </div>
@@ -184,7 +188,7 @@
       </div>
 
       <!-- VIDEO E REEL INSTAGRAM -->
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-ink/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+      <div data-reveal class="proloco-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-1.5 max-w-2xl">
           <span class="inline-block bg-sun text-ink text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
             Video & Reel
