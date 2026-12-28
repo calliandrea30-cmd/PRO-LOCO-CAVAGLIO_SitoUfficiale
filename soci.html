@@ -38,24 +38,20 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             display: ['"Anton"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
           colors: {
-            paper: '#F5F3EE',
-            'paper-dark': '#EAE7DF',
-            ink: '#141518',
+            paper: '#F4F4F1',
+            ink: '#18191C',
             'ink-soft': '#2B2C30',
             cobalt: '#2A4BFF',
-            'cobalt-dark': '#1D37CC',
-            'cobalt-light': '#E8EDFF',
+            'cobalt-dark': '#1C35BF',
+            'cobalt-light': '#E8ECFF',
             coral: '#FF5A26',
-            'coral-light': '#FFE8E0',
             sun: '#FFD426',
-            'sun-dark': '#E5B800',
-            'sun-light': '#FFF8D6',
+            'sun-light': '#FFF9E5',
             hill: '#6EB34E',
-            'hill-dark': '#4F8F33',
-            'hill-light': '#E7F5E0',
+            'hill-dark': '#4D8435',
+            'hill-light': '#EBF5E6',
           }
         }
       }
@@ -91,25 +87,24 @@
   <!-- Main Content -->
   <main class="flex-grow w-full">
     <!-- Hero Banner -->
-    <section class="bg-[#141518] text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-white/10 relative overflow-hidden">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(42,75,255,0.20),transparent_70%)]"></div>
-      <div class="max-w-7xl mx-auto relative z-10">
-        <div class="appear appear--soft flex flex-wrap items-center justify-between gap-3 mb-5" style="--d:40ms">
-          <a href="index.html" class="btn-press liquid-glass min-h-[44px] inline-flex items-center gap-1.5 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full hover:bg-white/20">
+    <section class="bg-ink text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-ink/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <a href="index.html" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
             ← Torna alla Home
           </a>
-          <button onclick="window.sharePage('Area Soci, Tesseramento e 5×1000 – Pro Loco Cavaglio d\'Agogna APS')" class="btn-press liquid-glass min-h-[44px] inline-flex items-center gap-1.5 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full hover:bg-white/20">
+          <button onclick="window.sharePage('Area Soci, Tesseramento e 5×1000 – Pro Loco Cavaglio d\'Agogna APS')" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
             Condividi Area Soci
           </button>
         </div>
         <div>
-          <span class="appear appear--soft inline-block bg-hill text-ink font-mono-label text-[10px] px-3 py-1 rounded-full mb-3" style="--d:100ms">
+          <span class="inline-block bg-hill text-ink text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-3">
             Associazione di Promozione Sociale • Terzo Settore
           </span>
-          <h1 class="appear appear--blur font-display text-4xl sm:text-6xl uppercase tracking-wide leading-[0.95]" style="--d:160ms">
+          <h1 class="font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">
             AREA SOCI, 5×1000 & TRASPARENZA
           </h1>
-          <p class="appear appear--soft text-sm sm:text-base text-white/80 max-w-2xl mt-3 font-medium" style="--d:230ms">
+          <p class="text-sm sm:text-base text-white/80 max-w-2xl mt-3 font-medium">
             Sostieni le tradizioni e gli eventi di Cavaglio d'Agogna: richiedi l'iscrizione all'Associazione, partecipa alle assemblee dei soci e dona il 5×1000 nella dichiarazione dei redditi.
           </p>
         </div>
@@ -117,10 +112,10 @@
     </section>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" data-stagger="90">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Colonna Sinistra: Modulo Richiesta Tessera Socio (Invio via Email) -->
-        <div data-reveal class="lg:col-span-7 space-y-8">
-          <div class="proloco-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="lg:col-span-7 space-y-8">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-ink/10 shadow-sm space-y-6">
             <div>
               <span class="inline-block bg-sun text-ink text-[11px] font-extrabold uppercase px-3 py-1 rounded-full mb-2">
                 Adesione Associazione
@@ -181,9 +176,9 @@
         </div>
 
         <!-- Colonna Destra: Avvisi Assemblea, 5x1000 e Trasparenza -->
-        <div data-reveal class="lg:col-span-5 space-y-6">
+        <div class="lg:col-span-5 space-y-6">
           <!-- Convocazione Assemblea -->
-          <div class="proloco-card rounded-3xl p-6 sm:p-7 space-y-4">
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-ink/10 space-y-4 shadow-sm">
             <span class="inline-block bg-coral text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded-full">
               Avvisi Istituzionali
             </span>

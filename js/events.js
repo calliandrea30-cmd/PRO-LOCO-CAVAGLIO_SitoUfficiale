@@ -6,20 +6,24 @@
 (function () {
   'use strict';
 
+  // Verifica se un evento è in bozza (es. programmazione 2027)
   function isDraftEvent(ev) {
     return Boolean(ev && (ev.isDraft || ev.status === 'draft'));
   }
 
+  // Verifica se un evento è già concluso rispetto alla data odierna
   function isEventConcluded(ev) {
     if (!ev) return false;
     if (isDraftEvent(ev)) return false;
     if (ev.status === 'past') return true;
     if (!ev.isoDate) return false;
     const evEnd = new Date(ev.isoDate);
+    // Margine fino alla fine della giornata (ore 23:59:59)
     evEnd.setHours(23, 59, 59, 999);
     return evEnd.getTime() < Date.now();
   }
 
+  // Restituisce l'evento con lo stato effettivo aggiornato in tempo reale
   function getEffectiveEvent(ev) {
     if (!ev) return ev;
     if (isEventConcluded(ev)) {
@@ -34,6 +38,7 @@
     return ev;
   }
 
+  // Restituisce gli eventi futuri/in programma ordinati per data crescente (il più vicino per primo)
   function getUpcomingEvents(includeDrafts = false) {
     if (typeof EVENTI_DATA === 'undefined') return [];
     return EVENTI_DATA
@@ -41,6 +46,7 @@
       .sort((a, b) => new Date(a.isoDate || 0) - new Date(b.isoDate || 0));
   }
 
+  // Restituisce i 3 eventi per la Home: prioritari quelli futuri confermati, poi bozze o recenti conclusi
   function getHomeEvents() {
     const confirmedUpcoming = getUpcomingEvents(false);
     if (confirmedUpcoming.length >= 3) {
@@ -59,21 +65,21 @@
     return [...upcomingWithDrafts, ...concluded].slice(0, 3);
   }
 
-  function createDraftEventCard(ev, idx = 0) {
+  function createDraftEventCard(ev) {
     return `
-      <article data-reveal style="--rd:${idx * 75}ms" class="ticket-scallop flex flex-col justify-between">
+      <article class="ticket-scallop shadow-xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
         <div class="p-3 pb-0">
           <div class="h-32 rounded-2xl bg-gradient-to-br ${ev.gradient} p-4 flex flex-col justify-between text-white relative overflow-hidden">
             <div class="flex items-center justify-between gap-2 relative z-10">
               <span class="sticker-badge -rotate-2 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider tabular-nums ${ev.stickerBg}">
                 ${ev.stickerText}
               </span>
-              <button type="button" onclick="event.stopPropagation(); window.shareEvent('${ev.id}')" class="btn-press liquid-glass liquid-glass--dark p-2 rounded-full text-white hover:bg-black/75 transition cursor-pointer" title="Condividi evento" aria-label="Condividi ${ev.title}">
+              <button type="button" onclick="event.stopPropagation(); window.shareEvent('${ev.id}')" class="btn-press p-2 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-sm text-white transition cursor-pointer" title="Condividi evento" aria-label="Condividi ${ev.title}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
               </button>
             </div>
             <div class="relative z-10 flex items-center justify-between gap-2">
-              <span class="font-mono-label text-[10px] text-white/95 drop-shadow">${ev.badge}</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-white drop-shadow">${ev.badge}</span>
             </div>
           </div>
         </div>
@@ -85,8 +91,8 @@
             </h3>
             <div class="space-y-2 text-xs border-y border-dashed border-ink/20 py-3.5 tabular-nums">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono-label text-[10px] text-ink/45">DATA</span>
-                <span class="font-bold text-cobalt bg-cobalt-light px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
+                <span class="uppercase font-extrabold text-ink/45 tracking-wider">DATA</span>
+                <span class="font-bold text-ink bg-cobalt-light text-cobalt px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
               </div>
             </div>
           </div>
@@ -104,9 +110,9 @@
     `;
   }
 
-  function createEventCard(evRaw, idx = 0) {
+  function createEventCard(evRaw, options = {}) {
     if (isDraftEvent(evRaw)) {
-      return createDraftEventCard(evRaw, idx);
+      return createDraftEventCard(evRaw);
     }
     const ev = getEffectiveEvent(evRaw);
     const isSoldOut = ev.status === 'soldout';
@@ -115,6 +121,7 @@
     const isBookable = ev.status === 'bookable' || ev.status === 'prenotabile';
     const hasCover = Boolean(ev.coverImage);
 
+    // Pulsante Principale
     let primaryBtn = '';
     if (isSoldOut) {
       primaryBtn = `
@@ -128,7 +135,7 @@
         </div>`;
     } else if (isBookable) {
       primaryBtn = `
-        <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, vorrei informazioni / prenotare per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="btn-press btn-physical w-full min-h-[44px] bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full flex items-center justify-center gap-2">
+        <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, vorrei informazioni / prenotare per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="btn-press w-full min-h-[44px] bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 rounded-full shadow-md flex items-center justify-center gap-2 transition">
           Prenota su WhatsApp
         </a>`;
     } else {
@@ -138,22 +145,23 @@
         </button>`;
     }
 
+    // Azioni Secondarie
     let bottomActionsHtml = '';
     if (!isPast) {
       bottomActionsHtml = `
         <div class="grid ${ev.hasPoster ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
-          <button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] bg-paper hover:bg-sun text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full flex items-center justify-center text-center">
+          <button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] bg-paper hover:bg-sun text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition flex items-center justify-center text-center">
             Programma & Dettagli
           </button>
           ${ev.hasPoster ? `
-            <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] bg-hill-light hover:bg-hill hover:text-white text-hill-dark font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full inline-flex items-center justify-center gap-1">
+            <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] bg-hill-light hover:bg-hill hover:text-white text-hill-dark font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition inline-flex items-center justify-center gap-1">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               Locandina
             </button>` : ''}
         </div>`;
     } else {
       const leftAction = hasCover
-        ? `<button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] bg-paper hover:bg-sun text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full flex items-center justify-center text-center">
+        ? `<button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] bg-paper hover:bg-sun text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition flex items-center justify-center text-center">
             Locandina
           </button>`
         : `<span class="min-h-[44px] bg-paper/80 text-ink/50 font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full flex items-center justify-center text-center select-none tabular-nums">
@@ -164,7 +172,7 @@
         <div class="grid ${ev.albumUrl ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
           ${leftAction}
           ${ev.albumUrl ? `
-            <a href="${ev.albumUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] bg-sun hover:bg-sun-dark text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full inline-flex items-center justify-center gap-1">
+            <a href="${ev.albumUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] bg-sun hover:bg-sun-dark text-ink font-extrabold text-[11px] uppercase py-2.5 px-3 rounded-full transition inline-flex items-center justify-center gap-1">
               Foto Evento ↗
             </a>` : ''}
         </div>`;
@@ -177,26 +185,26 @@
         loading="lazy"
         decoding="async"
         onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${ev.coverImageFallback || ev.coverImage}';}else{this.style.display='none';}"
-        class="absolute inset-0 w-full h-full object-cover object-top"
+        class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/82 via-black/22 to-black/32 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/35 pointer-events-none"></div>
     ` : '';
 
     return `
-      <article data-reveal style="--rd:${idx * 75}ms" class="ticket-scallop flex flex-col justify-between">
+      <article class="ticket-scallop shadow-xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
         <div class="p-3 pb-0">
-          <div ${hasCover ? `onclick="window.openEventDetail('${ev.id}')"` : ''} class="group media-card-zoom ${hasCover ? 'h-48 cursor-pointer' : 'h-32'} rounded-2xl bg-gradient-to-br ${ev.gradient} p-4 flex flex-col justify-between text-white relative overflow-hidden">
+          <div ${hasCover ? `onclick="window.openEventDetail('${ev.id}')"` : ''} class="group ${hasCover ? 'h-48 cursor-pointer' : 'h-32'} rounded-2xl bg-gradient-to-br ${ev.gradient} p-4 flex flex-col justify-between text-white relative overflow-hidden">
             ${coverMediaHtml}
             <div class="flex items-center justify-between gap-2 relative z-10">
               <span class="sticker-badge -rotate-2 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider tabular-nums ${ev.stickerBg}">
                 ${ev.stickerText}
               </span>
-              <button type="button" onclick="event.stopPropagation(); window.shareEvent('${ev.id}')" class="btn-press liquid-glass liquid-glass--dark p-2 rounded-full text-white hover:bg-black/75 transition cursor-pointer" title="Condividi evento" aria-label="Condividi ${ev.title}">
+              <button type="button" onclick="event.stopPropagation(); window.shareEvent('${ev.id}')" class="btn-press p-2 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-sm text-white transition cursor-pointer" title="Condividi evento" aria-label="Condividi ${ev.title}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
               </button>
             </div>
             <div class="relative z-10 flex items-center justify-between gap-2">
-              <span class="font-mono-label text-[10px] text-white/95 drop-shadow">${ev.badge}</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-white drop-shadow">${ev.badge}</span>
               ${hasCover ? `<span class="text-[10px] font-extrabold uppercase bg-white/95 text-ink px-2.5 py-0.5 rounded-full shadow">Vedi locandina ↗</span>` : ''}
             </div>
           </div>
@@ -209,19 +217,19 @@
             </h3>
             <div class="space-y-2 text-xs border-y border-dashed border-ink/20 py-3.5 tabular-nums">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono-label text-[10px] text-ink/45">DATA</span>
-                <span class="font-bold text-cobalt bg-cobalt-light px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
+                <span class="uppercase font-extrabold text-ink/45 tracking-wider">DATA</span>
+                <span class="font-bold text-ink bg-cobalt-light text-cobalt px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
               </div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono-label text-[10px] text-ink/45">ORARIO</span>
+                <span class="uppercase font-extrabold text-ink/45 tracking-wider">ORARIO</span>
                 <span class="font-bold text-ink text-right">${ev.dateTime}</span>
               </div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono-label text-[10px] text-ink/45">LUOGO</span>
+                <span class="uppercase font-extrabold text-ink/45 tracking-wider">LUOGO</span>
                 <span class="font-bold text-ink text-right">${ev.location}</span>
               </div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono-label text-[10px] text-ink/45">STATO</span>
+                <span class="uppercase font-extrabold text-ink/45 tracking-wider">STATO</span>
                 <span class="font-bold ${isSoldOut ? 'text-[#DC2626]' : isFree ? 'text-hill-dark' : 'text-ink/55'} text-right">${ev.entry}</span>
               </div>
             </div>
@@ -293,17 +301,18 @@
         </div>`;
     }
 
+    // Contatti specifici della locandina
     if (ev.contacts) {
+      const contactTel = ev.contactPhone || '393480816395';
       bodyHtml += `
         <div class="bg-paper rounded-2xl p-3.5 border border-ink/10 text-xs">
-          <span class="font-mono-label text-[10px] text-ink/55 block mb-1.5">Riferimenti prenotazione in locandina</span>
-          <div class="flex flex-wrap items-center gap-3.5">
-            <a href="tel:+393480816395" class="font-bold text-cobalt underline inline-flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              <span>${ev.contacts}</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-ink/60 block mb-1">Riferimenti in locandina:</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="tel:+${contactTel}" class="font-bold text-cobalt underline flex items-center gap-1">
+              📞 ${ev.contacts}
             </a>
-            <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, contatto per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="font-extrabold text-[#16A34A] hover:underline inline-flex items-center gap-1">
-              <span>WhatsApp ↗</span>
+            <a href="https://wa.me/${contactTel}?text=${encodeURIComponent('Buongiorno, contatto per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="font-extrabold text-[#25D366] hover:underline flex items-center gap-1">
+              💬 WhatsApp
             </a>
           </div>
         </div>`;
@@ -315,19 +324,19 @@
     if (extraActions) {
       extraActions.innerHTML = `
         ${ev.hasPoster ? `
-          <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-hill-light hover:bg-hill hover:text-white text-hill-dark font-extrabold uppercase text-xs">
+          <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-hill-light hover:bg-hill hover:text-white text-hill-dark font-extrabold uppercase text-xs transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             Scarica Locandina
           </button>` : ''}
         ${ev.posterViewUrl ? `
-          <a href="${ev.posterViewUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cobalt-light hover:bg-cobalt hover:text-white text-cobalt font-extrabold uppercase text-xs">
+          <a href="${ev.posterViewUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cobalt-light hover:bg-cobalt hover:text-white text-cobalt font-extrabold uppercase text-xs transition">
             Apri Locandina ↗
           </a>` : ''}
         ${ev.albumUrl ? `
-          <a href="${ev.albumUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sun hover:bg-sun-dark text-ink font-extrabold uppercase text-xs">
+          <a href="${ev.albumUrl}" target="_blank" rel="noopener" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sun hover:bg-sun-dark text-ink font-extrabold uppercase text-xs transition">
             Foto Evento ↗
           </a>` : ''}
-        <button onclick="window.shareEvent('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-paper hover:bg-sun text-ink font-extrabold uppercase text-xs">
+        <button onclick="window.shareEvent('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-paper hover:bg-sun text-ink font-extrabold uppercase text-xs transition">
           Condividi
         </button>
       `;
@@ -347,7 +356,7 @@
         bookBtn.onclick = null;
       } else if (ev.status === 'bookable' || ev.status === 'prenotabile') {
         bookBtn.disabled = false;
-        bookBtn.className = 'btn-press btn-physical min-h-[44px] px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs uppercase';
+        bookBtn.className = 'btn-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs uppercase shadow transition';
         bookBtn.textContent = 'Prenota su WhatsApp';
         bookBtn.onclick = function () {
           window.open(`https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, desidero prenotare per: ' + ev.title)}`, '_blank', 'noopener');
@@ -386,6 +395,7 @@
     }
   };
 
+  // Rendering dinamico evento in primo piano nella Hero (colonna destra Home)
   function renderHeroUpcomingEvent() {
     const heroCard = document.getElementById('hero-event-card');
     if (!heroCard || typeof EVENTI_DATA === 'undefined') return;
@@ -412,30 +422,27 @@
     let primaryBtn = '';
     if (isDraft) {
       primaryBtn = `
-        <a href="eventi.html?filtro=2027" class="group btn-press btn-physical flex-1 sm:flex-none min-h-[46px] inline-flex items-center justify-center gap-2.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide pl-5 pr-2.5 py-2 rounded-full">
-          <span>Scopri il Programma 2027</span>
-          <span class="btn-arrow-chip bg-ink text-sun" aria-hidden="true">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </span>
+        <a href="eventi.html?filtro=2027" class="btn-press flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-md transition">
+          Scopri il Programma 2027 →
         </a>`;
     } else if (isSoldOut) {
       primaryBtn = `
-        <button disabled class="flex-1 sm:flex-none min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#DC2626] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-lg cursor-not-allowed opacity-95">
+        <button disabled class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#DC2626] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-lg cursor-not-allowed opacity-95">
           SOLD OUT – Posti Terminati
         </button>`;
     } else if (isBookable) {
       primaryBtn = `
-        <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, vorrei informazioni / prenotare per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="btn-press btn-physical flex-1 sm:flex-none min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-6 py-3 rounded-full">
+        <a href="https://wa.me/393480816395?text=${encodeURIComponent('Buongiorno, vorrei informazioni / prenotare per l\'evento: ' + ev.title)}" target="_blank" rel="noopener" class="btn-press flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-6 py-3 rounded-full shadow-lg transition">
           Prenota su WhatsApp
         </a>`;
     } else if (isFree) {
       primaryBtn = `
-        <div class="flex-1 sm:flex-none min-h-[46px] inline-flex items-center justify-center gap-2 bg-hill text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-md">
+        <div class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-hill text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-md">
           Ingresso Libero
         </div>`;
     } else {
       primaryBtn = `
-        <button disabled class="flex-1 sm:flex-none min-h-[46px] inline-flex items-center justify-center gap-2 bg-paper text-ink/40 font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-sm cursor-not-allowed">
+        <button disabled class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-paper text-ink/40 font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-sm cursor-not-allowed">
           Evento Concluso
         </button>`;
     }
@@ -443,41 +450,41 @@
     let countdownElHtml = '';
     if (!isPast && heroEv.isoDate) {
       countdownElHtml = `
-        <div id="hero-countdown" class="liquid-glass liquid-glass--dark px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold text-sun tabular-nums">
-          Mancano --g --h --m --s
+        <div id="hero-countdown" class="bg-ink/75 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-sun tabular-nums shadow">
+          Countdown: --g --h --m --s
         </div>`;
     } else {
       countdownElHtml = `
-        <div class="liquid-glass liquid-glass--dark px-3.5 py-1.5 rounded-full font-mono-label text-[10px] text-white/85">
+        <div class="bg-ink/75 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white/80">
           Prossimi Eventi in Arrivo
         </div>`;
     }
 
     heroCard.innerHTML = `
       <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
-        <span class="${ev.stickerBg || 'bg-[#DC2626] text-white'} sticker-badge -rotate-1 text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider">
+        <span class="${ev.stickerBg || 'bg-[#DC2626] text-white'} text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider shadow">
           ${ev.badge}
         </span>
         ${countdownElHtml}
       </div>
 
-      <div class="relative z-10 my-6 liquid-glass rounded-3xl p-5 sm:p-7 space-y-3.5">
-        <div class="flex flex-wrap items-center gap-2 font-mono-label text-[11px] text-sun tabular-nums">
+      <div class="relative z-10 my-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-7 space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun tabular-nums">
           <span>${ev.dateDay}</span>
-          ${!isDraft && ev.dateTime ? `<span class="opacity-50">/</span><span>${ev.dateTime}</span>` : ''}
+          ${!isDraft && ev.dateTime ? `<span>•</span><span>${ev.dateTime}</span>` : ''}
         </div>
-        <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-[0.98]">
+        <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-none">
           ${ev.title}
         </h2>
         ${!isDraft ? `
-          <p class="text-sm text-white/90 leading-relaxed max-w-md">
+          <p class="text-sm text-white/90 leading-relaxed">
             ${ev.summary || 'Unisciti a noi per vivere insieme le feste e le iniziative di Cavaglio d\'Agogna!'}
           </p>
           <div class="flex flex-wrap gap-2 pt-1 tabular-nums">
-            <span class="bg-white/12 border border-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.location}</span>
-            <span class="bg-white/12 border border-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.entry}</span>
+            <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.location}</span>
+            <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.entry}</span>
           </div>` : `
-          <p class="text-sm text-white/88 leading-relaxed max-w-md">
+          <p class="text-sm text-white/90 leading-relaxed">
             Appuntamento inserito nella bozza del programma 2027. Dettagli e orari verranno resi noti prossimamente.
           </p>`}
       </div>
@@ -485,15 +492,15 @@
       <div class="relative z-10 flex flex-wrap items-center gap-2.5">
         ${primaryBtn}
         ${!isDraft ? `
-          <button onclick="window.openEventDetail('${ev.id}')" class="btn-press btn-physical min-h-[46px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full">
+          <button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full transition">
             Programma & Menù
           </button>` : ''}
         ${ev.hasPoster ? `
-          <button onclick="window.downloadPoster('${ev.id}')" class="btn-press btn-physical min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wide px-4 py-3 rounded-full" title="Scarica Locandina Ufficiale">
+          <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wide px-4 py-3 rounded-full transition" title="Scarica Locandina Ufficiale">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             Locandina
           </button>` : ''}
-        <button onclick="window.shareEvent('${ev.id}')" class="btn-press liquid-glass min-w-[46px] min-h-[46px] inline-flex items-center justify-center p-3 rounded-full text-white hover:bg-white/25" title="Condividi evento" aria-label="Condividi ${ev.title}">
+        <button onclick="window.shareEvent('${ev.id}')" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 transition" title="Condividi evento" aria-label="Condividi ${ev.title}">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
         </button>
       </div>
@@ -504,6 +511,7 @@
     }
   }
 
+  // Rendering dei 3 album fotografici più recenti nella Home page (senza card Menù & Cucina)
   function renderHomePhotoAlbums() {
     const container = document.getElementById('home-photo-albums-grid');
     if (!container) return;
@@ -517,38 +525,20 @@
     top3.forEach((album, idx) => {
       const rotClass = idx % 2 === 0 ? 'rotate-2' : '-rotate-2';
       const count = album.totale || (album.foto ? album.foto.length : 0);
-      const coverThumb = album.copertinaId ? `https://lh3.googleusercontent.com/d/${album.copertinaId}=w700` : '';
-      const fallbackThumb = album.copertinaId ? `https://drive.google.com/thumbnail?id=${album.copertinaId}&sz=w700` : '';
       html += `
-        <a href="foto.html?album=${album.id}" data-reveal style="--rd:${idx * 85}ms" class="group media-card-zoom btn-press relative overflow-hidden text-left rounded-[1.75rem] p-6 bg-gradient-to-br ${album.gradient || 'from-[#6B2A14] to-coral'} text-white flex flex-col justify-between min-h-[220px] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-          ${coverThumb ? `
-            <img src="${coverThumb}" alt="" loading="lazy" decoding="async"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackThumb}';}else{this.style.display='none';}"
-              class="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/82 via-black/30 to-black/20 pointer-events-none"></div>
-          ` : ''}
-          <div class="relative z-10 flex items-center justify-between gap-2">
-            <span class="sticker-badge ${rotClass} bg-sun text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full tabular-nums">
-              ${count} Fotografie
-            </span>
-            <span class="btn-arrow-chip liquid-glass text-white w-8 h-8" aria-hidden="true">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </span>
-          </div>
-          <div class="relative z-10 pt-8">
-            <span class="font-mono-label text-[10px] text-white/75 block mb-1">${album.badgeText || album.data || ''}</span>
-            <h3 class="font-display text-2xl sm:text-3xl uppercase tabular-nums leading-none drop-shadow">${album.titolo}</h3>
-            <p class="text-xs text-white/90 font-bold mt-2 inline-flex items-center gap-1">
-              <span>Guarda le foto</span>
-              <span class="arrow-nudge">→</span>
-            </p>
+        <a href="foto.html?album=${album.id}" class="btn-press group text-left rounded-3xl p-6 bg-gradient-to-br ${album.gradient || 'from-[#6B2A14] to-coral'} text-white flex flex-col justify-between min-h-[190px] shadow-md hover:-translate-y-1 transition">
+          <span class="sticker-badge ${rotClass} self-start bg-sun text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
+            ${count} Fotografie
+          </span>
+          <div>
+            <h3 class="font-display text-2xl uppercase tabular-nums">${album.titolo}</h3>
+            <p class="text-xs text-white/90 mt-1">Guarda le foto →</p>
           </div>
         </a>
       `;
     });
 
     container.innerHTML = html;
-    if (window.observeReveals) window.observeReveals(container);
   }
 
   function renderFilterBanner(filterKey) {
@@ -558,9 +548,9 @@
     if (filterKey === 'upcoming') {
       bannerEl.classList.remove('hidden');
       bannerEl.innerHTML = `
-        <div class="proloco-card rounded-3xl p-5 sm:p-6 border-2 border-sun flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-sun shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
           <div class="space-y-1.5">
-            <span class="inline-block bg-sun text-ink font-mono-label text-[10px] px-3 py-1 rounded-full">
+            <span class="inline-block bg-sun text-ink text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
               Novità • Bozza 2027
             </span>
             <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink leading-none">
@@ -570,11 +560,8 @@
               È uscita la prima bozza del programma 2027 con le date degli appuntamenti. <strong>Potrebbero aggiungersi altri eventi</strong>; dettagli, orari e programmi verranno resi noti prossimamente.
             </p>
           </div>
-          <button onclick="window.filterEvents('2027')" class="group btn-press btn-physical min-h-[44px] inline-flex items-center justify-center gap-2.5 bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider pl-5 pr-2.5 py-2.5 rounded-full shrink-0 self-start sm:self-center">
-            <span>Scopri il Programma 2027</span>
-            <span class="btn-arrow-chip bg-white text-cobalt" aria-hidden="true">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </span>
+          <button onclick="window.filterEvents('2027')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3.5 rounded-full shadow transition shrink-0 self-start sm:self-center">
+            Scopri il Programma 2027 →
           </button>
         </div>
       `;
@@ -583,7 +570,7 @@
       bannerEl.innerHTML = `
         <div class="bg-sun-light rounded-3xl p-5 sm:p-6 border-2 border-sun shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
           <div class="space-y-1.5">
-            <span class="inline-block bg-ink text-sun font-mono-label text-[10px] px-3 py-1 rounded-full">
+            <span class="inline-block bg-ink text-sun text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
               Bozza Programma • Stagione 2027
             </span>
             <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink leading-none">
@@ -593,7 +580,7 @@
               *Calendario provvisorio: <strong>potrebbero aggiungersi altri eventi</strong> (tra cui la corsa podistica, con data ancora da definire). Al momento sono riportati solo titolo e data: descrizioni, orari e programmi verranno resi noti prossimamente.
             </p>
           </div>
-          <button onclick="window.filterEvents('upcoming')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-white hover:bg-ink hover:text-white text-ink font-extrabold text-xs uppercase tracking-wider px-4 py-3 rounded-full border border-ink/15 shadow-sm shrink-0 self-start sm:self-center">
+          <button onclick="window.filterEvents('upcoming')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-white hover:bg-ink hover:text-white text-ink font-extrabold text-xs uppercase tracking-wider px-4 py-3 rounded-full border border-ink/15 shadow-sm transition shrink-0 self-start sm:self-center">
             ← Prossimi Appuntamenti
           </button>
         </div>
@@ -610,10 +597,10 @@
     document.querySelectorAll('.filter-btn').forEach(btn => {
       if (btn.dataset.filter === filterKey) {
         btn.classList.remove('bg-white', 'text-ink', 'border', 'border-ink/15');
-        btn.classList.add('bg-ink', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-ink', 'text-white');
       } else {
         btn.classList.add('bg-white', 'text-ink', 'border', 'border-ink/15');
-        btn.classList.remove('bg-ink', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-ink', 'text-white');
       }
     });
 
@@ -643,24 +630,26 @@
 
     const allGrid = document.getElementById('all-events-grid');
     if (allGrid) {
-      allGrid.innerHTML = filtered.map((ev, i) => createEventCard(ev, i % 6)).join('');
-      if (window.observeReveals) window.observeReveals(allGrid);
+      allGrid.innerHTML = filtered.map(ev => createEventCard(ev)).join('');
     }
   };
 
   document.addEventListener('DOMContentLoaded', function () {
     if (typeof EVENTI_DATA === 'undefined') return;
 
+    // Sezione Home: Evento in Primo Piano (Hero dinamica)
     renderHeroUpcomingEvent();
 
+    // Sezione Home: Primi 3 eventi più recenti/imminenti dalla data odierna
     const homeGrid = document.getElementById('home-events-grid');
     if (homeGrid) {
-      homeGrid.innerHTML = getHomeEvents().map((ev, i) => createEventCard(ev, i)).join('');
-      if (window.observeReveals) window.observeReveals(homeGrid);
+      homeGrid.innerHTML = getHomeEvents().map(ev => createEventCard(ev)).join('');
     }
 
+    // Sezione Home: I 3 album fotografici più recenti
     renderHomePhotoAlbums();
 
+    // Sezione Completa: Calendario Eventi (prima schermata predefinita: Prossimi Appuntamenti)
     const allGrid = document.getElementById('all-events-grid');
     const urlParams = new URLSearchParams(window.location.search);
     const paramFilter = urlParams.get('filtro');
@@ -677,6 +666,7 @@
       window.filterEvents(initialFilter);
     }
 
+    // Apertura da hash dell'URL
     if (hash && EVENTI_DATA.some(e => e.id === hash && !isDraftEvent(e))) {
       setTimeout(() => window.openEventDetail(hash), 150);
     }

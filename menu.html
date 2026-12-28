@@ -27,8 +27,6 @@
   <meta name="twitter:image" content="https://calliandrea30-cmd.github.io/PRO-LOCO-CAVAGLIO_SitoUfficiale/assets/og-logo-proloco.png" />
 
   <!-- Tailwind CSS & Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -39,13 +37,12 @@
             cobalt: { DEFAULT: '#2A4BFF', dark: '#1D37CC', light: '#E8EDFF' },
             sun: { DEFAULT: '#FFD426', dark: '#E5B800', light: '#FFF8D6' },
             coral: { DEFAULT: '#FF5A26', dark: '#E04312', light: '#FFE8E0' },
-            paper: { DEFAULT: '#F5F3EE', dark: '#EAE7DF' },
-            ink: { DEFAULT: '#141518', soft: '#3A3D45' }
+            paper: { DEFAULT: '#F4F4F1', dark: '#E8E8E3' },
+            ink: { DEFAULT: '#18191C', soft: '#3A3D45' }
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Anton"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+            display: ['"Anton"', 'sans-serif']
           }
         }
       }
@@ -78,22 +75,21 @@
 
   <main class="flex-grow w-full">
     <!-- HERO HEADER MENÙ -->
-    <div class="bg-gradient-to-br from-[#1B4965] via-cobalt to-[#141518] text-white py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.16),transparent_70%)]"></div>
-      <div class="max-w-7xl mx-auto relative z-10">
+    <div class="bg-gradient-to-br from-[#1B4965] via-cobalt to-[#18191C] text-white py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span class="appear appear--pop sticker-badge -rotate-1 inline-block bg-sun text-ink text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-3" style="--d:60ms">
+            <span class="sticker-badge -rotate-1 inline-block bg-sun text-ink text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-3">
               Oktoberfest 2026 • Listino Cassa Rapido
             </span>
-            <h1 class="appear appear--blur font-display text-4xl sm:text-6xl uppercase tracking-wide leading-[0.95]" style="--d:140ms">
+            <h1 class="font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">
               MENÙ OKTOBERFEST 2026
             </h1>
-            <p class="appear appear--soft text-sm sm:text-base text-white/90 max-w-2xl mt-3 leading-relaxed" style="--d:220ms">
+            <p class="text-sm sm:text-base text-white/90 max-w-2xl mt-3 leading-relaxed">
               Consulta il listino ufficiale con i 36 articoli della sagra: cucina, stinco, brezel, birre alla spina e vini locali. Prepara il tuo ordine e genera il <strong>Codice Cassa Base36</strong> con QR Code per velocizzare il servizio allo sportello.
             </p>
           </div>
-          <button onclick="window.sharePage('Menù Oktoberfest 2026 – Pro Loco Cavaglio d\'Agogna')" class="appear appear--soft btn-press btn-physical inline-flex items-center gap-2 bg-white hover:bg-sun text-ink text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-full self-start md:self-auto shrink-0" style="--d:260ms">
+          <button onclick="window.sharePage('Menù Oktoberfest 2026 – Pro Loco Cavaglio d\'Agogna')" class="btn-press inline-flex items-center gap-2 bg-white hover:bg-sun text-ink text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-full shadow transition self-start md:self-auto shrink-0">
             Condividi Menù
           </button>
         </div>
@@ -102,18 +98,17 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <!-- Informativa Obbligatoria Allergeni & Tutela Minori -->
-      <div data-reveal class="bg-sun-light border border-sun rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="bg-sun-light border border-sun rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-1">
-          <span class="inline-block bg-ink text-sun font-mono-label text-[10px] px-2.5 py-0.5 rounded-full">
+          <span class="inline-block bg-ink text-sun text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
             Informazioni al Consumatore • Reg. UE 1169/2011
           </span>
           <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
             <strong>Allergeni e Intolleranze:</strong> Prima di procedere all'ordine in cassa, si invita a consultare il <strong>Registro degli Allergeni</strong> esposto presso il punto cassa e l'area di somministrazione o a rivolgersi al personale addetto. Alcuni prodotti possono essere surgelati all'origine.
           </p>
         </div>
-        <div class="shrink-0 bg-white border border-ink/15 rounded-2xl px-4 py-2.5 text-xs font-extrabold text-ink inline-flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-coral/15 text-coral font-mono text-[10px] font-black shrink-0">18+</span>
-          <span>Vietata la somministrazione di alcolici ai minori di 18 anni.</span>
+        <div class="shrink-0 bg-white border border-ink/15 rounded-2xl px-4 py-2.5 text-xs font-extrabold text-ink">
+          🔞 È vietata la somministrazione di bevande alcoliche ai minori di 18 anni.
         </div>
       </div>
 
@@ -174,7 +169,7 @@
 
   <!-- MODAL CODICE & QR PER LA CASSA -->
   <div id="pos-modal" onclick="if(event.target===this) window.closeModal('pos-modal')" class="fixed inset-0 z-50 hidden bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="modal-panel-animate bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-ink/10 max-h-[92vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-ink/10 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-ink/10 pb-3.5 mb-4">
         <div>
           <span class="inline-block bg-coral text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-1">

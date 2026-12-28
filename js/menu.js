@@ -32,25 +32,25 @@
     grid.innerHTML = list.map(item => {
       const qty = menuCart[item.id] || 0;
       return `
-        <div class="proloco-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-ink/10 shadow-sm flex flex-col justify-between gap-4">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center justify-between gap-2 mb-2">
               <span class="sticker-badge -rotate-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${item.stickerBg}">
                 ${item.tag}
               </span>
-              <span class="font-mono-label text-[10px] text-ink/45 tabular-nums">ART. #${item.cod}</span>
+              <span class="font-mono text-[11px] font-extrabold text-ink/45 tabular-nums">ART. #${item.cod}</span>
             </div>
             <h3 class="font-bold text-ink text-base leading-snug">${item.name}</h3>
             <p class="text-xs text-ink/70 mt-1 leading-relaxed">${item.desc}</p>
           </div>
-          <div class="pt-3 border-t border-dashed border-ink/15 flex items-center justify-between gap-2 tabular-nums">
+          <div class="pt-3 border-t border-ink/10 flex items-center justify-between gap-2 tabular-nums">
             <span class="font-display text-2xl text-cobalt">${formatEuro(item.price)}</span>
             <div class="flex items-center gap-1.5">
               ${qty > 0 ? `
-                <button onclick="window.removeFromMenuCart('${item.id}')" class="btn-press w-9 h-9 rounded-full bg-paper hover:bg-ink/10 text-ink font-extrabold text-base flex items-center justify-center" aria-label="Rimuovi una porzione di ${item.name}">−</button>
+                <button onclick="window.removeFromMenuCart('${item.id}')" class="btn-press w-9 h-9 rounded-full bg-paper hover:bg-ink/10 text-ink font-extrabold text-base flex items-center justify-center transition" aria-label="Rimuovi una porzione di ${item.name}">−</button>
                 <span class="w-6 text-center font-extrabold text-sm text-ink">${qty}</span>
               ` : ''}
-              <button onclick="window.addToMenuCart('${item.id}')" class="btn-press w-9 h-9 rounded-full bg-ink hover:bg-coral text-white font-extrabold text-base flex items-center justify-center shadow-sm" aria-label="Aggiungi ${item.name}">+</button>
+              <button onclick="window.addToMenuCart('${item.id}')" class="btn-press w-9 h-9 rounded-full bg-ink hover:bg-coral text-white font-extrabold text-base flex items-center justify-center shadow-sm transition" aria-label="Aggiungi ${item.name}">+</button>
             </div>
           </div>
         </div>

@@ -4,21 +4,38 @@
  */
 const EVENTI_DATA = [
       // =========================================================
-      // BOZZA PROGRAMMA 2027 (Solo titolo e data – dettagli in arrivo)
+      // PROGRAMMA 2027
       // =========================================================
       {
         id: 'carnevale-2027',
-        title: 'Carnevale all\'Area Feste',
+        title: 'Carnevale a Cavaglio',
         year: '2027',
-        isoDate: '2027-02-06T15:00:00',
-        status: 'draft',
-        isDraft: true,
-        hasPoster: false,
-        badge: 'Bozza • 2027',
-        stickerText: '06 FEB 2027',
+        isoDate: '2027-02-07T14:30:00+01:00',
+        status: 'free',
+        isDraft: false,
+        hasPoster: true,
+        coverImage: 'https://lh3.googleusercontent.com/d/1GpZ1u0u7brEnBFBaZSixBvYlB4Q58net',
+        coverImageFallback: 'https://drive.google.com/thumbnail?id=1GpZ1u0u7brEnBFBaZSixBvYlB4Q58net&sz=w1000',
+        posterDriveUrl: 'https://drive.google.com/uc?export=download&id=1GpZ1u0u7brEnBFBaZSixBvYlB4Q58net',
+        posterViewUrl: 'https://drive.google.com/file/d/1GpZ1u0u7brEnBFBaZSixBvYlB4Q58net/view?usp=sharing',
+        badge: 'Ingresso Libero • 2027',
+        stickerText: '07 FEB 2027',
         stickerBg: 'bg-sun text-ink',
-        dateDay: 'Sabato 6 Febbraio 2027',
-        gradient: 'from-[#1E3A5F] to-[#E056A0]'
+        dateDay: 'Domenica 7 Febbraio 2027',
+        dateTime: 'Ore 14:30',
+        location: 'Via Cavaglietto (Casetta Pro Loco) – Cavaglio d\'Agogna',
+        entry: 'Ingresso Libero • Singoli o Gruppi',
+        gradient: 'from-[#0E5AA7] to-[#1D37CC]',
+        summary: 'Tutti in maschera, singoli o gruppi, a tema libero! Sfilata a piedi per le vie del paese (2 giri) con partenza e rientro in Via Cavaglietto (Casetta Pro Loco) e premiazione del gruppo mascherato più numeroso.',
+        program: [
+          'Ore 14:30: Ritrovo in Via Cavaglietto (Casetta Pro Loco)',
+          'Sfilata a piedi per le vie del paese (2 giri – no carri con passeggeri; eventuali carretti solo a mano)',
+          'Premiazione del gruppo mascherato più numeroso',
+          'Partecipazione aperta a tutti in maschera, singoli o gruppi, a tema libero'
+        ],
+        menu: [],
+        contacts: 'Vuoi partecipare come gruppo? Fiorenzo: +39 335 626 8838',
+        contactPhone: '393356268838'
       },
       {
         id: 'pompieropoli-2027',

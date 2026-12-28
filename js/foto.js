@@ -53,7 +53,7 @@
         <article
           onclick="window.selectAlbum('${album.id}', 'tutte', true)"
           data-album="${album.id}"
-          class="album-tab-btn group media-card-zoom btn-press proloco-card text-left rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between shrink-0 snap-start w-[85vw] sm:w-[360px] md:w-[380px] select-none ${isSelected ? 'ring-4 ring-cobalt border-transparent shadow-xl' : ''}"
+          class="album-tab-btn btn-press text-left bg-white rounded-3xl overflow-hidden border border-ink/15 shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between shrink-0 snap-start w-[85vw] sm:w-[360px] md:w-[380px] select-none ${isSelected ? 'ring-4 ring-cobalt border-transparent shadow-xl' : ''}"
         >
           <div class="h-44 bg-gradient-to-br ${album.gradient || 'from-[#1B4965] to-[#2A4BFF]'} p-5 text-white flex flex-col justify-between relative overflow-hidden">
             ${coverThumb ? `
@@ -62,13 +62,13 @@
                 alt="Copertina ${album.titolo}"
                 loading="lazy"
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackThumb}';}else{this.style.display='none';}"
-                class="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-30 transition-transform duration-300 pointer-events-none"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 pointer-events-none"></div>
             ` : ''}
 
             <div class="relative z-10 flex items-center justify-between gap-2">
-              <span class="liquid-glass text-white font-mono-label text-[10px] px-3 py-1 rounded-full tabular-nums">
+              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded-full tabular-nums">
                 ${album.badgeText || album.data}
               </span>
               ${isLatest ? `
@@ -92,11 +92,9 @@
             <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
               ${album.descrizione}
             </p>
-            <div class="pt-2.5 flex items-center justify-between border-t border-dashed border-ink/15 text-xs font-black uppercase text-cobalt">
+            <div class="pt-2 flex items-center justify-between border-t border-dashed border-ink/15 text-xs font-black uppercase text-cobalt">
               <span>Sfoglia fotografie</span>
-              <span class="btn-arrow-chip bg-cobalt-light text-cobalt w-7 h-7" aria-hidden="true">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 5v14M5 12l7 7 7-7"/></svg>
-              </span>
+              <span class="text-base leading-none">↓</span>
             </div>
           </div>
         </article>
