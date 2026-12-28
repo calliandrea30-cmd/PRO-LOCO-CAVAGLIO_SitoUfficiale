@@ -51,7 +51,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261228-2" />
 
   <!-- Dati Strutturati Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -174,42 +174,58 @@
         </div>
 
         <!-- Colonna Destra: Evento in Primo Piano (Calcolato Dinamicamente) -->
-        <div id="hero-event-card" class="lg:col-span-6 bg-gradient-to-br from-[#233D2C] via-[#2F593D] to-[#18191C] text-white p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[440px]">
+        <div id="hero-event-card" class="lg:col-span-6 bg-gradient-to-br from-[#0E5AA7] via-[#1D37CC] to-[#18191C] text-white p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[440px]">
           <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
-            <span class="bg-hill text-white text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider shadow">
-              Vigilia di Natale • 2026
+            <span class="bg-sun text-ink text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider shadow">
+              Ingresso Libero • 2027
             </span>
             <div id="hero-countdown" class="bg-ink/75 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-sun tabular-nums shadow">
               Countdown: --g --h --m --s
             </div>
           </div>
 
-          <div class="relative z-10 my-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-7 space-y-3">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun tabular-nums">
-              <span>Giovedì 24 Dicembre 2026</span>
-              <span>•</span>
-              <span>Dopo la messa della vigilia</span>
+          <div class="relative z-10 my-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <div class="flex-1 min-w-0 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun tabular-nums">
+                <span>Domenica 7 Febbraio 2027</span>
+                <span>•</span>
+                <span>Ore 14:30</span>
+              </div>
+              <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-none">
+                CARNEVALE A CAVAGLIO
+              </h2>
+              <p class="text-sm text-white/90 leading-relaxed">
+                Tutti in maschera, singoli o gruppi, a tema libero! Sfilata a piedi per le vie del paese (2 giri) con partenza e rientro in Via Cavaglietto (Casetta Pro Loco) e premiazione del gruppo mascherato più numeroso.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1 tabular-nums">
+                <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">Via Cavaglietto (Casetta Pro Loco)</span>
+                <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">Ingresso Libero</span>
+              </div>
             </div>
-            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-none">
-              AUGURI DI NATALE
-            </h2>
-            <p class="text-sm text-white/90 leading-relaxed">
-              Vin brulé e auguri di Natale dopo la messa della vigilia.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-1 tabular-nums">
-              <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">Cavaglio d'Agogna</span>
-              <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">Senza Prenotazione</span>
-            </div>
+            <button type="button" onclick="window.openEventDetail('carnevale-2027')" class="group relative shrink-0 w-28 sm:w-36 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl bg-black/30 hover:scale-[1.03] transition-transform cursor-pointer self-center sm:self-stretch" title="Apri locandina completa">
+              <img
+                src="https://lh3.googleusercontent.com/d/1GpZ1u0u7brEnBFBaZSixBvYlB4Q58net=w600"
+                alt="Locandina Carnevale a Cavaglio"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://drive.google.com/thumbnail?id=1GpZ1u0u7brEnBFBaZSixBvYlB4Q58net&sz=w1000';}else{this.parentElement.style.display='none';}"
+                class="w-full h-full object-cover object-top"
+              />
+              <span class="absolute inset-x-1.5 bottom-1.5 bg-black/75 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-full text-center">
+                Locandina ↗
+              </span>
+            </button>
           </div>
 
           <div class="relative z-10 flex flex-wrap items-center gap-2.5">
             <div class="flex-1 sm:flex-none min-h-[44px] inline-flex items-center justify-center gap-2 bg-hill text-white font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full shadow-md">
               Ingresso Libero
             </div>
-            <button onclick="window.openEventDetail('vigilia-2026')" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full transition">
+            <button onclick="window.openEventDetail('carnevale-2027')" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full transition">
               Programma & Menù
             </button>
-            <button onclick="window.shareEvent('vigilia-2026')" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 transition" title="Condividi evento" aria-label="Condividi Auguri di Natale">
+            <button onclick="window.downloadPoster('carnevale-2027')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wide px-4 py-3 rounded-full transition" title="Scarica Locandina Ufficiale">
+              Locandina
+            </button>
+            <button onclick="window.shareEvent('carnevale-2027')" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 transition" title="Condividi evento" aria-label="Condividi Carnevale a Cavaglio">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
             </button>
           </div>
@@ -532,10 +548,10 @@
   <footer id="site-footer"></footer>
 
   <!-- SCRIPT MODULARI -->
-  <script src="js/layout.js"></script>
-  <script src="data/foto.js"></script>
-  <script src="data/eventi.js"></script>
-  <script src="js/events.js"></script>
-  <script src="js/meteo.js"></script>
+  <script src="js/layout.js?v=20261228-2"></script>
+  <script src="data/foto.js?v=20261228-2"></script>
+  <script src="data/eventi.js?v=20261228-2"></script>
+  <script src="js/events.js?v=20261228-2"></script>
+  <script src="js/meteo.js?v=20261228-2"></script>
 </body>
 </html>

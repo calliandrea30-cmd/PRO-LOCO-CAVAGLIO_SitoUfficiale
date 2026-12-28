@@ -460,6 +460,20 @@
         </div>`;
     }
 
+    const hasHeroCover = !isDraft && Boolean(ev.coverImage);
+    const heroCoverThumbHtml = hasHeroCover ? `
+      <button type="button" onclick="window.openEventDetail('${ev.id}')" class="group relative shrink-0 w-28 sm:w-36 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl bg-black/30 hover:scale-[1.03] transition-transform cursor-pointer self-center sm:self-stretch" title="Apri locandina completa">
+        <img
+          src="${ev.coverImage}=w600"
+          alt="Locandina ${ev.title}"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${ev.coverImageFallback || ev.coverImage}';}else{this.parentElement.style.display='none';}"
+          class="w-full h-full object-cover object-top"
+        />
+        <span class="absolute inset-x-1.5 bottom-1.5 bg-black/75 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-full text-center">
+          Locandina ↗
+        </span>
+      </button>` : '';
+
     heroCard.innerHTML = `
       <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
         <span class="${ev.stickerBg || 'bg-[#DC2626] text-white'} text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider shadow">
@@ -468,25 +482,28 @@
         ${countdownElHtml}
       </div>
 
-      <div class="relative z-10 my-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-7 space-y-3">
-        <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun tabular-nums">
-          <span>${ev.dateDay}</span>
-          ${!isDraft && ev.dateTime ? `<span>•</span><span>${ev.dateTime}</span>` : ''}
+      <div class="relative z-10 my-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div class="flex-1 min-w-0 space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun tabular-nums">
+            <span>${ev.dateDay}</span>
+            ${!isDraft && ev.dateTime ? `<span>•</span><span>${ev.dateTime}</span>` : ''}
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-none">
+            ${ev.title}
+          </h2>
+          ${!isDraft ? `
+            <p class="text-sm text-white/90 leading-relaxed">
+              ${ev.summary || 'Unisciti a noi per vivere insieme le feste e le iniziative di Cavaglio d\'Agogna!'}
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 tabular-nums">
+              <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.location}</span>
+              <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.entry}</span>
+            </div>` : `
+            <p class="text-sm text-white/90 leading-relaxed">
+              Appuntamento inserito nella bozza del programma 2027. Dettagli e orari verranno resi noti prossimamente.
+            </p>`}
         </div>
-        <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-none">
-          ${ev.title}
-        </h2>
-        ${!isDraft ? `
-          <p class="text-sm text-white/90 leading-relaxed">
-            ${ev.summary || 'Unisciti a noi per vivere insieme le feste e le iniziative di Cavaglio d\'Agogna!'}
-          </p>
-          <div class="flex flex-wrap gap-2 pt-1 tabular-nums">
-            <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.location}</span>
-            <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-bold">${ev.entry}</span>
-          </div>` : `
-          <p class="text-sm text-white/90 leading-relaxed">
-            Appuntamento inserito nella bozza del programma 2027. Dettagli e orari verranno resi noti prossimamente.
-          </p>`}
+        ${heroCoverThumbHtml}
       </div>
 
       <div class="relative z-10 flex flex-wrap items-center gap-2.5">
