@@ -71,22 +71,18 @@
         </div>
         <div class="marquee-wrapper flex-1 min-w-0">
           <div class="marquee-track tabular-nums text-xs sm:text-sm font-medium text-white/95">
-            <span>📅 <strong>Bozza Programma 2027:</strong> Uscite le prime date in calendario! <a href="eventi.html?filtro=2027" class="underline text-sun font-bold">Scopri il programma →</a></span>
+            <span>🎭 <strong>Carnevale a Cavaglio (7 Feb 2027):</strong> Ritrovo ore 14:30 in Via Cavaglietto – Ingresso libero! <a href="eventi.html#carnevale-2027" class="underline text-sun font-bold">Programma →</a></span>
             <span class="text-sun">•</span>
-            <span>📢 <strong>Assemblea Soci:</strong> Martedì 15 Dicembre – 1ª convocazione ore <strong>19:45</strong> | 2ª convocazione ore <strong>21:00</strong></span>
-            <span class="text-sun">•</span>
-            <span>🎄 <strong>Auguri di Natale (24 Dic):</strong> Vin brulé e auguri dopo la messa della vigilia – Ingresso libero</span>
+            <span>📅 <strong>Calendario 2027:</strong> Uscite le prime date della nuova stagione! <a href="eventi.html?filtro=2027" class="underline text-sun font-bold">Apri il calendario →</a></span>
             <span class="text-sun">•</span>
             <span>🍷 <strong>Nuova Rubrica Mensile:</strong> Scopri la ricetta della Paniscia Novarese e il vino consigliato dalla Sommelier!</span>
             <span class="text-sun">•</span>
             <span>📸 <strong>Foto del Mese:</strong> Invia il tuo scatto di Cavaglio via email a <strong>proloco.cavaglio@gmail.com</strong></span>
             <span class="text-sun">•</span>
             <!-- Duplicato per ciclo continuo senza scatti -->
-            <span class="marquee-duplicate">📅 <strong>Bozza Programma 2027:</strong> Uscite le prime date in calendario! <a href="eventi.html?filtro=2027" class="underline text-sun font-bold">Scopri il programma →</a></span>
+            <span class="marquee-duplicate">🎭 <strong>Carnevale a Cavaglio (7 Feb 2027):</strong> Ritrovo ore 14:30 in Via Cavaglietto – Ingresso libero! <a href="eventi.html#carnevale-2027" class="underline text-sun font-bold">Programma →</a></span>
             <span class="marquee-duplicate text-sun">•</span>
-            <span class="marquee-duplicate">📢 <strong>Assemblea Soci:</strong> Martedì 15 Dicembre – 1ª convocazione ore <strong>19:45</strong> | 2ª convocazione ore <strong>21:00</strong></span>
-            <span class="marquee-duplicate text-sun">•</span>
-            <span class="marquee-duplicate">🎄 <strong>Auguri di Natale (24 Dic):</strong> Vin brulé e auguri dopo la messa della vigilia – Ingresso libero</span>
+            <span class="marquee-duplicate">📅 <strong>Calendario 2027:</strong> Uscite le prime date della nuova stagione! <a href="eventi.html?filtro=2027" class="underline text-sun font-bold">Apri il calendario →</a></span>
             <span class="marquee-duplicate text-sun">•</span>
             <span class="marquee-duplicate">🍷 <strong>Nuova Rubrica Mensile:</strong> Scopri la ricetta della Paniscia Novarese e il vino consigliato dalla Sommelier!</span>
             <span class="marquee-duplicate text-sun">•</span>
