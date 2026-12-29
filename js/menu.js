@@ -31,8 +31,9 @@
 
     grid.innerHTML = list.map(item => {
       const qty = menuCart[item.id] || 0;
+      const activeRing = qty > 0 ? 'border-cobalt/50 ring-2 ring-cobalt/15' : 'border-ink/10';
       return `
-        <div class="bg-white rounded-3xl p-5 border border-ink/10 shadow-sm flex flex-col justify-between gap-4">
+        <div class="bg-white rounded-3xl p-5 border ${activeRing} shadow-sm editorial-card-hover flex flex-col justify-between gap-4">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="sticker-badge -rotate-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${item.stickerBg}">

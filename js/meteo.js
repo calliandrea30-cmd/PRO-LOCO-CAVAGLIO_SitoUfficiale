@@ -19,7 +19,6 @@
   }
 
   async function loadCavaglioWeather() {
-    // URL corretto con parametro &current= (senza caratteri corrotti)
     const lat = 45.6139;
     const lon = 8.4872;
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome`;
@@ -35,7 +34,7 @@
 
     try {
       const res = await fetch(url);
-      if (!res.ok) throw new Error('API non disponibile');
+      if (!res.ok) throw new Error('Servizio meteo non disponibile');
       const data = await res.json();
 
       if (data.current) {
@@ -55,7 +54,7 @@
 
         for (let i = 0; i < data.daily.time.length; i++) {
           const dObj = new Date(data.daily.time[i] + 'T12:00:00');
-          const dow = dObj.getDay(); // 6 = Sabato, 0 = Domenica
+          const dow = dObj.getDay();
           if (dow === 6 || dow === 0) {
             const info = decodeWmoWeather(data.daily.weather_code[i]);
             const tMax = Math.round(data.daily.temperature_2m_max[i]);
@@ -123,7 +122,7 @@
       const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const s = Math.floor((diff % (1000 * 60)) / 1000);
-      el.textContent = `Countdown: ${String(d).padStart(2, '0')}g ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+      el.textContent = `Tra ${String(d).padStart(2, '0')}g ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
     }
 
     update();

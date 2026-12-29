@@ -1,11 +1,13 @@
 /**
- * Archivio Fotografico
+ * Archivio Fotografico con Mazzo di Carte Interattivo (Swipe / Drag / Tap)
  * Pro Loco Cavaglio d'Agogna APS
  */
 
 (function () {
   'use strict';
 
+  let albumsList = [];
+  let currentDeckIndex = 0;
   let currentAlbumKey = 'castagnata-2026';
   let currentSubFilter = 'tutte';
   let activePhotoList = [];
@@ -14,95 +16,316 @@
 
   let currentLightboxIndex = 0;
 
-  // Scorrimento laterale carosello album
-  window.scrollAlbumCarousel = function (direction) {
-    const carousel = document.getElementById('album-carousel');
-    if (!carousel) return;
-    const scrollAmount = Math.max(300, carousel.clientWidth * 0.75) * direction;
-    carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  // Stato drag / swipe del mazzo di carte
+  let dragState = {
+    active: false,
+    pointerId: null,
+    cardEl: null,
+    startX: 0,
+    startY: 0,
+    currentX: 0,
+    isHorizontal: null,
+    moved: false
   };
 
-  // Rendering dinamico delle schede album nel carosello a scorrimento
-  function renderAlbumCarousel(activeKey) {
-    const carousel = document.getElementById('album-carousel');
-    if (!carousel) return;
+  function getAlbumsSorted() {
+    if (typeof window.getSortedAlbums === 'function') {
+      return window.getSortedAlbums();
+    }
+    if (typeof FOTO_DATABASE !== 'undefined') {
+      return Object.keys(FOTO_DATABASE).map(k => FOTO_DATABASE[k]);
+    }
+    return [];
+  }
 
-    const albums = (typeof window.getSortedAlbums === 'function')
-      ? window.getSortedAlbums()
-      : Object.keys(FOTO_DATABASE).map(k => FOTO_DATABASE[k]);
+  // Calcola la posizione relativa di ciascuna carta nel mazzo rispetto a currentDeckIndex
+  function getDeckPosition(cardIdx, activeIdx, total) {
+    if (total <= 1) return 'active';
+    const diff = (cardIdx - activeIdx + total) % total;
+    if (diff === 0) return 'active';
+    if (diff === 1) return 'next-1';
+    if (diff === total - 1) return 'prev-1';
+    if (diff === 2 && total >= 4) return 'next-2';
+    if (diff === total - 2 && total >= 5) return 'prev-2';
+    return 'hidden';
+  }
 
-    if (!albums || albums.length === 0) return;
+  // Costruisce una volta le carte nel mazzo e le pillole rapide sottostanti
+  function buildAlbumDeck() {
+    const deck = document.getElementById('album-deck');
+    const pills = document.getElementById('album-deck-pills');
+    if (!deck) return;
 
-    // Indicatore album più recente in alto
+    albumsList = getAlbumsSorted();
+    if (!albumsList || albumsList.length === 0) return;
+
     const latestBadgeEl = document.getElementById('latest-album-indicator');
-    if (latestBadgeEl && albums[0]) {
-      latestBadgeEl.textContent = `Più recente: ${albums[0].titolo} (${albums[0].badgeText || albums[0].data})`;
+    if (latestBadgeEl && albumsList[0]) {
+      latestBadgeEl.textContent = `★ Più recente: ${albumsList[0].titolo}`;
     }
 
-    carousel.innerHTML = albums.map((album, idx) => {
+    deck.innerHTML = albumsList.map((album, idx) => {
       const isLatest = idx === 0;
-      const isSelected = album.id === activeKey;
+      const count = album.totale || (album.foto ? album.foto.length : 0);
       const coverThumb = album.copertinaId
-        ? `https://lh3.googleusercontent.com/d/${album.copertinaId}=w600`
+        ? `https://lh3.googleusercontent.com/d/${album.copertinaId}=w800`
         : '';
       const fallbackThumb = album.copertinaId
-        ? `https://drive.google.com/thumbnail?id=${album.copertinaId}&sz=w600`
+        ? `https://drive.google.com/thumbnail?id=${album.copertinaId}&sz=w800`
         : '';
 
       return `
         <article
-          onclick="window.selectAlbum('${album.id}', 'tutte', true)"
           data-album="${album.id}"
-          class="album-tab-btn btn-press text-left bg-white rounded-3xl overflow-hidden border border-ink/15 shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between shrink-0 snap-start w-[85vw] sm:w-[360px] md:w-[380px] select-none ${isSelected ? 'ring-4 ring-cobalt border-transparent shadow-xl' : ''}"
+          data-deck-index="${idx}"
+          data-pos="hidden"
+          class="deck-card flex flex-col justify-between"
         >
-          <div class="h-44 bg-gradient-to-br ${album.gradient || 'from-[#1B4965] to-[#2A4BFF]'} p-5 text-white flex flex-col justify-between relative overflow-hidden">
+          <!-- Metà superiore: Copertina fotografica vivace -->
+          <div class="relative flex-1 min-h-[210px] bg-gradient-to-br ${album.gradient || 'from-[#1B4965] to-[#2A4BFF]'} p-5 text-white flex flex-col justify-between overflow-hidden">
             ${coverThumb ? `
               <img
                 src="${coverThumb}"
                 alt="Copertina ${album.titolo}"
                 loading="lazy"
+                decoding="async"
+                draggable="false"
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackThumb}';}else{this.style.display='none';}"
-                class="absolute inset-0 w-full h-full object-cover object-center opacity-30 transition-transform duration-300 pointer-events-none"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-55 pointer-events-none select-none"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 pointer-events-none"></div>
             ` : ''}
 
             <div class="relative z-10 flex items-center justify-between gap-2">
-              <span class="bg-white/20 backdrop-blur-sm text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded-full tabular-nums">
+              <span class="bg-black/45 backdrop-blur-sm text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded-full tabular-nums border border-white/20">
                 ${album.badgeText || album.data}
               </span>
               ${isLatest ? `
-                <span class="sticker-badge rotate-2 bg-sun text-ink text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full shadow">
+                <span class="sticker-badge rotate-2 bg-sun text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow">
                   Più Recente ★
                 </span>
               ` : ''}
             </div>
 
-            <div class="relative z-10">
-              <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide leading-tight text-white drop-shadow">
+            <div class="relative z-10 space-y-1">
+              <span class="inline-block bg-sun text-ink text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full tabular-nums">
+                ${count} Fotografie
+              </span>
+              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-wide leading-none text-white drop-shadow">
                 ${album.titolo}
               </h3>
-              <span class="text-xs text-white/90 font-bold tabular-nums">
-                ${album.totale || (album.foto ? album.foto.length : 0)} Fotografie
-              </span>
             </div>
           </div>
 
-          <div class="p-5 flex-grow flex flex-col justify-between gap-4">
-            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">
+          <!-- Metà inferiore: Descrizione e CTA chiara -->
+          <div class="bg-white p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed line-clamp-2">
               ${album.descrizione}
             </p>
-            <div class="pt-2 flex items-center justify-between border-t border-dashed border-ink/15 text-xs font-black uppercase text-cobalt">
-              <span>Sfoglia fotografie</span>
-              <span class="text-base leading-none">↓</span>
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-dashed border-ink/15">
+              <span class="deck-status-label text-xs font-extrabold uppercase tracking-wider text-cobalt flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-hill"></span>
+                Pacchetto selezionato
+              </span>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); window.openActiveAlbumPhotos('${album.id}')"
+                class="btn-press bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-full shadow-sm transition shrink-0"
+              >
+                Vedi le Foto ↓
+              </button>
             </div>
           </div>
         </article>
       `;
     }).join('');
+
+    // Pillole rapide sotto il mazzo (per selezione diretta 1-tap su mobile & desktop)
+    if (pills) {
+      pills.innerHTML = albumsList.map((album, idx) => {
+        const count = album.totale || (album.foto ? album.foto.length : 0);
+        return `
+          <button
+            type="button"
+            data-deck-pill="${album.id}"
+            onclick="window.selectAlbum('${album.id}', 'tutte', false)"
+            class="deck-pill-btn btn-press min-h-[40px] px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wide border transition inline-flex items-center gap-2 tabular-nums"
+          >
+            <span>${album.titolo}</span>
+            <span class="deck-pill-count text-[10px] px-2 py-0.5 rounded-full">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    attachDeckInteractions(deck);
   }
 
-  // Seleziona un album principale
+  // Aggiorna la grafica 3D delle carte nel mazzo e le pillole attive
+  function updateDeckPositions() {
+    const deck = document.getElementById('album-deck');
+    if (!deck || albumsList.length === 0) return;
+
+    const total = albumsList.length;
+    const cards = deck.querySelectorAll('.deck-card');
+    cards.forEach((card, idx) => {
+      const pos = getDeckPosition(idx, currentDeckIndex, total);
+      card.setAttribute('data-pos', pos);
+      card.style.transform = '';
+      card.classList.remove('is-dragging');
+      card.setAttribute('aria-hidden', pos === 'hidden' ? 'true' : 'false');
+
+      const statusLabel = card.querySelector('.deck-status-label');
+      if (statusLabel) {
+        if (pos === 'active') {
+          statusLabel.innerHTML = `<span class="w-2 h-2 rounded-full bg-hill"></span> Pacchetto attivo`;
+        } else {
+          statusLabel.innerHTML = `Tocca per scegliere`;
+        }
+      }
+    });
+
+    const counterBadge = document.getElementById('deck-counter-badge');
+    if (counterBadge) {
+      counterBadge.textContent = `Pacchetto ${currentDeckIndex + 1} di ${total}`;
+    }
+
+    // Aggiorna pillole rapide
+    const activeAlbumId = albumsList[currentDeckIndex]?.id;
+    document.querySelectorAll('.deck-pill-btn').forEach(btn => {
+      const isSelected = btn.dataset.deckPill === activeAlbumId;
+      const countBadge = btn.querySelector('.deck-pill-count');
+      if (isSelected) {
+        btn.classList.remove('bg-paper', 'text-ink', 'border-ink/15', 'hover:bg-sun/40');
+        btn.classList.add('bg-ink', 'text-white', 'border-ink', 'shadow-md');
+        if (countBadge) {
+          countBadge.classList.remove('bg-white', 'text-ink/70');
+          countBadge.classList.add('bg-sun', 'text-ink');
+        }
+      } else {
+        btn.classList.add('bg-paper', 'text-ink', 'border-ink/15', 'hover:bg-sun/40');
+        btn.classList.remove('bg-ink', 'text-white', 'border-ink', 'shadow-md');
+        if (countBadge) {
+          countBadge.classList.add('bg-white', 'text-ink/70');
+          countBadge.classList.remove('bg-sun', 'text-ink');
+        }
+      }
+    });
+  }
+
+  // Gestione drag / swipe touch & mouse + tap sulle carte del mazzo
+  function attachDeckInteractions(deck) {
+    deck.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      const card = e.target.closest('.deck-card');
+      if (!card) return;
+
+      const pos = card.getAttribute('data-pos');
+      if (pos !== 'active') {
+        // Click su una carta dietro -> la porta subito davanti
+        const targetAlbumId = card.dataset.album;
+        if (targetAlbumId) {
+          window.selectAlbum(targetAlbumId, 'tutte', false);
+        }
+        return;
+      }
+
+      dragState.active = true;
+      dragState.pointerId = e.pointerId;
+      dragState.cardEl = card;
+      dragState.startX = e.clientX;
+      dragState.startY = e.clientY;
+      dragState.currentX = 0;
+      dragState.isHorizontal = null;
+      dragState.moved = false;
+
+      try { card.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    deck.addEventListener('pointermove', function (e) {
+      if (!dragState.active || !dragState.cardEl || e.pointerId !== dragState.pointerId) return;
+
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+
+      if (dragState.isHorizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        dragState.isHorizontal = Math.abs(dx) >= Math.abs(dy);
+      }
+
+      if (!dragState.isHorizontal) return;
+
+      dragState.moved = true;
+      dragState.currentX = dx;
+      dragState.cardEl.classList.add('is-dragging');
+      const rotateDeg = Math.max(-14, Math.min(14, dx * 0.05));
+      const liftY = Math.min(14, Math.abs(dx) * 0.05);
+      dragState.cardEl.style.transform = `translate3d(${dx}px, ${liftY}px, 0) rotate(${rotateDeg}deg)`;
+    });
+
+    function finishDrag(e) {
+      if (!dragState.active || !dragState.cardEl) return;
+      const card = dragState.cardEl;
+      const dx = dragState.currentX;
+      const wasMoved = dragState.moved;
+      const albumId = card.dataset.album;
+
+      try { card.releasePointerCapture(dragState.pointerId); } catch (err) {}
+
+      dragState.active = false;
+      dragState.cardEl = null;
+      dragState.pointerId = null;
+
+      card.classList.remove('is-dragging');
+      card.style.transform = '';
+
+      if (!wasMoved) {
+        // Semplice tap/click sulla carta in primo piano -> scorri alle foto
+        if (albumId) {
+          window.openActiveAlbumPhotos(albumId);
+        }
+        return;
+      }
+
+      const SWIPE_THRESHOLD = 55;
+      if (dx <= -SWIPE_THRESHOLD) {
+        window.stepAlbumDeck(1);
+      } else if (dx >= SWIPE_THRESHOLD) {
+        window.stepAlbumDeck(-1);
+      } else {
+        updateDeckPositions();
+      }
+    }
+
+    deck.addEventListener('pointerup', finishDrag);
+    deck.addEventListener('pointercancel', finishDrag);
+  }
+
+  // Avanza o arretra nel mazzo di carte (compatibile anche con eventuale vecchio nome scrollAlbumCarousel)
+  window.stepAlbumDeck = function (direction) {
+    if (!albumsList || albumsList.length <= 1) return;
+    const total = albumsList.length;
+    currentDeckIndex = (currentDeckIndex + direction + total) % total;
+    const nextAlbum = albumsList[currentDeckIndex];
+    if (nextAlbum) {
+      window.selectAlbum(nextAlbum.id, 'tutte', false);
+    }
+  };
+
+  window.scrollAlbumCarousel = window.stepAlbumDeck;
+
+  // Porta in vista la griglia fotografica dell'album scelto
+  window.openActiveAlbumPhotos = function (albumKey) {
+    if (albumKey && albumKey !== currentAlbumKey) {
+      window.selectAlbum(albumKey, 'tutte', true);
+      return;
+    }
+    const activeSection = document.getElementById('active-album-section');
+    if (activeSection) {
+      activeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  // Seleziona un album principale e sincronizza il mazzo di carte
   window.selectAlbum = function (albumKey, subFilterKey, shouldScroll) {
     if (typeof FOTO_DATABASE === 'undefined') return;
     const album = FOTO_DATABASE[albumKey];
@@ -112,14 +335,12 @@
     currentSubFilter = subFilterKey || 'tutte';
     displayedCount = 0;
 
-    // Aggiorna stile pulsanti album
-    document.querySelectorAll('.album-tab-btn').forEach(btn => {
-      if (btn.dataset.album === albumKey) {
-        btn.classList.add('ring-4', 'ring-cobalt', 'border-transparent', 'shadow-xl');
-      } else {
-        btn.classList.remove('ring-4', 'ring-cobalt', 'border-transparent', 'shadow-xl');
-      }
-    });
+    // Sincronizza l'indice del mazzo di carte
+    const idx = albumsList.findIndex(a => a.id === albumKey);
+    if (idx !== -1) {
+      currentDeckIndex = idx;
+      updateDeckPositions();
+    }
 
     // Mostra/Nascondi filtri serate per Cavaglio sotto le Stelle
     const filterContainer = document.getElementById('stelle-subfilters');
@@ -159,7 +380,7 @@
     if (grid) grid.innerHTML = '';
     window.loadMorePhotos();
 
-    // Scorrimento dolce verso la sezione delle fotografie
+    // Scorrimento dolce verso la sezione delle fotografie se richiesto
     if (shouldScroll) {
       const activeSection = document.getElementById('active-album-section');
       if (activeSection) {
@@ -182,7 +403,7 @@
       }
     });
 
-    window.selectAlbum('cavaglio-stelle-2026', subId);
+    window.selectAlbum('cavaglio-stelle-2026', subId, false);
   };
 
   // Paginazione progressiva a blocchi di 30 foto
@@ -245,7 +466,7 @@
   };
 
   // =========================================================
-  // LIGHTBOX A SCHERMO INTERO CON SUPPORTO TASTIERA & SWIPE
+  // VISUALIZZAZIONE A SCHERMO INTERO CON TASTIERA & SWIPE
   // =========================================================
   window.openLightbox = function (index) {
     if (!activePhotoList || activePhotoList.length === 0) return;
@@ -307,7 +528,7 @@
     if (currentLightboxIndex > 0) {
       currentLightboxIndex--;
     } else {
-      currentLightboxIndex = activePhotoList.length - 1; // loop
+      currentLightboxIndex = activePhotoList.length - 1;
     }
     updateLightboxContent();
   };
@@ -316,7 +537,7 @@
     if (currentLightboxIndex < activePhotoList.length - 1) {
       currentLightboxIndex++;
     } else {
-      currentLightboxIndex = 0; // loop
+      currentLightboxIndex = 0;
     }
     updateLightboxContent();
   };
@@ -335,38 +556,34 @@
     }
   });
 
-  // Supporto Gesture Swipe Touch per Smartphone
+  // Supporto Gesture Swipe Touch per Smartphone nel Lightbox
   let touchStartX = 0;
   let touchEndX = 0;
 
   document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('lightbox-modal');
-    if (!modal) return;
+    if (modal) {
+      modal.addEventListener('touchstart', function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
 
-    modal.addEventListener('touchstart', function (e) {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    modal.addEventListener('touchend', function (e) {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, { passive: true });
-
-    function handleSwipe() {
-      const threshold = 45; // pixel minimi per rilevare lo swipe
-      const diff = touchEndX - touchStartX;
-      if (Math.abs(diff) > threshold) {
-        if (diff > 0) {
-          window.prevLightboxPhoto(); // swipe verso destra -> foto precedente
-        } else {
-          window.nextLightboxPhoto(); // swipe verso sinistra -> foto successiva
+      modal.addEventListener('touchend', function (e) {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchEndX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          if (diff > 0) {
+            window.prevLightboxPhoto();
+          } else {
+            window.nextLightboxPhoto();
+          }
         }
-      }
+      }, { passive: true });
     }
 
-    // Inizializzazione album: default al più recente
-    const sorted = (typeof window.getSortedAlbums === 'function') ? window.getSortedAlbums() : [];
-    let initAlbum = sorted.length > 0 ? sorted[0].id : 'castagnata-2026';
+    // Inizializzazione mazzo album: default al più recente
+    buildAlbumDeck();
+
+    let initAlbum = albumsList.length > 0 ? albumsList[0].id : 'castagnata-2026';
 
     const params = new URLSearchParams(window.location.search);
     const paramAlbum = params.get('album');
@@ -381,7 +598,6 @@
       hasExplicitTarget = true;
     }
 
-    renderAlbumCarousel(initAlbum);
     window.selectAlbum(initAlbum, 'tutte', hasExplicitTarget);
   });
 })();

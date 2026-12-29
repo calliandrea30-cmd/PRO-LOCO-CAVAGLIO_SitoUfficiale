@@ -112,14 +112,14 @@
 
     const navLinksHtml = PAGINE.map(p => {
       const isActive = p.id === currentId;
-      const activeClass = isActive ? "tab-active bg-ink text-white" : "text-ink hover:bg-paper";
+      const activeClass = isActive ? "tab-active bg-ink text-white shadow-sm" : "text-ink hover:bg-paper";
       return `<a href="${p.file}" class="btn-press px-3 py-2 rounded-full transition ${activeClass}">${p.label}</a>`;
     }).join('');
 
     const mobileLinksHtml = PAGINE.map(p => {
       const isActive = p.id === currentId;
       const activeClass = isActive ? "bg-ink text-white font-black" : "text-ink hover:bg-sun/40";
-      return `<a href="${p.file}" class="min-h-[44px] flex items-center w-full text-left px-4 py-2.5 rounded-2xl font-extrabold text-sm uppercase transition ${activeClass}">${p.label}</a>`;
+      return `<a href="${p.file}" class="min-h-[44px] flex items-center justify-between w-full text-left px-4 py-2.5 rounded-2xl font-extrabold text-sm uppercase transition ${activeClass}"><span>${p.label}</span><span class="text-xs opacity-50">→</span></a>`;
     }).join('');
 
     target.innerHTML = `
@@ -140,14 +140,14 @@
         </a>
 
         <!-- Menu Desktop a Pillole -->
-        <nav class="hidden xl:flex items-center gap-0.5 bg-white p-1.5 rounded-full border border-ink/10 shadow-sm text-[11px] font-extrabold uppercase tracking-wide">
+        <nav aria-label="Navigazione principale" class="hidden xl:flex items-center gap-0.5 bg-white p-1.5 rounded-full border border-ink/10 shadow-sm text-[11px] font-extrabold uppercase tracking-wide">
           ${navLinksHtml}
         </nav>
 
         <!-- Pulsante Contatti Rapido & Hamburger Mobile -->
         <div class="flex items-center gap-2 shrink-0">
-          <a href="chi-siamo.html#contatti" class="btn-press min-h-[44px] hidden sm:inline-flex items-center gap-1.5 bg-white hover:bg-ink hover:text-white text-ink border border-ink/15 font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow-sm transition">
-            <svg class="w-3.5 h-3.5 text-cobalt" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <a href="chi-siamo.html#contatti" class="btn-press min-h-[44px] hidden sm:inline-flex items-center gap-1.5 bg-white hover:bg-cobalt hover:text-white hover:border-cobalt text-ink border border-ink/15 font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow-sm transition group">
+            <svg class="w-3.5 h-3.5 text-cobalt group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             Contatta
           </a>
           <button id="mobile-menu-btn" onclick="window.toggleMobileMenu()" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center xl:hidden p-2.5 rounded-full bg-white border border-ink/15 text-ink hover:bg-sun transition" aria-label="Apri menu di navigazione" aria-expanded="false">
@@ -194,14 +194,14 @@
         <div class="md:col-span-3 space-y-2 text-xs sm:text-sm">
           <h4 class="font-extrabold uppercase tracking-wider text-sun mb-2">Navigazione</h4>
           <ul class="space-y-0.5 text-white/85">
-            <li><a href="index.html" class="min-h-[44px] flex items-center hover:text-sun transition">Home Page</a></li>
-            <li><a href="eventi.html" class="min-h-[44px] flex items-center hover:text-sun transition tabular-nums">Eventi & Archivio</a></li>
-            <li><a href="menu.html" class="min-h-[44px] flex items-center hover:text-sun transition">Menù & Cucina</a></li>
-            <li><a href="rubriche.html" class="min-h-[44px] flex items-center hover:text-sun transition">Le Rubriche di Cavaglio</a></li>
-            <li><a href="foto.html" class="min-h-[44px] flex items-center hover:text-sun transition">Archivio Foto & Video</a></li>
-            <li><a href="cavaglio-utile.html" class="min-h-[44px] flex items-center hover:text-sun transition">Cavaglio Utile</a></li>
-            <li><a href="soci.html" class="min-h-[44px] flex items-center hover:text-sun transition">Area Soci, Tesseramento & 5×1000</a></li>
-            <li><a href="chi-siamo.html" class="min-h-[44px] flex items-center hover:text-sun transition">Chi Siamo, Sedi & Contatti</a></li>
+            <li><a href="index.html" class="min-h-[42px] flex items-center hover:text-sun transition">Home Page</a></li>
+            <li><a href="eventi.html" class="min-h-[42px] flex items-center hover:text-sun transition tabular-nums">Eventi & Archivio</a></li>
+            <li><a href="menu.html" class="min-h-[42px] flex items-center hover:text-sun transition">Menù & Cucina</a></li>
+            <li><a href="rubriche.html" class="min-h-[42px] flex items-center hover:text-sun transition">Le Rubriche di Cavaglio</a></li>
+            <li><a href="foto.html" class="min-h-[42px] flex items-center hover:text-sun transition">Archivio Foto & Video</a></li>
+            <li><a href="cavaglio-utile.html" class="min-h-[42px] flex items-center hover:text-sun transition">Cavaglio Utile</a></li>
+            <li><a href="soci.html" class="min-h-[42px] flex items-center hover:text-sun transition">Area Soci, Tesseramento & 5×1000</a></li>
+            <li><a href="chi-siamo.html" class="min-h-[42px] flex items-center hover:text-sun transition">Chi Siamo, Sedi & Contatti</a></li>
           </ul>
         </div>
 
@@ -466,7 +466,6 @@
       }
     }
 
-    // Fallback su desktop (o se navigator.share non è disponibile): copia negli appunti + conferma
     const fullText = `${shareText}\n${url}`;
     if (navigator.clipboard && window.isSecureContext) {
       try {

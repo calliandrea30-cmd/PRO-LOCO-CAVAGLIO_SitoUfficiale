@@ -1,29 +1,36 @@
 /**
- * Gestione Eventi e Locandine (2025–2027)
+ * Gestione Eventi, Calendario 2027 & Archivio Storico (2025–2027)
  * Pro Loco Cavaglio d'Agogna APS
  */
 
 (function () {
   'use strict';
 
-  // Verifica se un evento è in bozza (es. programmazione 2027)
+  const MONTH_NAMES_IT = [
+    'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+    'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
+  ];
+  const MONTH_SHORT_IT = ['GEN', 'FEB', 'MAR', 'APR', 'MAG', 'GIU', 'LUG', 'AGO', 'SET', 'OTT', 'NOV', 'DIC'];
+  const WEEKDAYS_IT = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
+
+  // Stato vista Calendario 2027
+  let calendar2027Mode = 'calendar'; // 'calendar' | 'cards'
+  let calendar2027OnlyEvents = false; // false = tutti i 12 mesi, true = solo mesi con eventi
+
   function isDraftEvent(ev) {
     return Boolean(ev && (ev.isDraft || ev.status === 'draft'));
   }
 
-  // Verifica se un evento è già concluso rispetto alla data odierna
   function isEventConcluded(ev) {
     if (!ev) return false;
     if (isDraftEvent(ev)) return false;
     if (ev.status === 'past') return true;
     if (!ev.isoDate) return false;
     const evEnd = new Date(ev.isoDate);
-    // Margine fino alla fine della giornata (ore 23:59:59)
     evEnd.setHours(23, 59, 59, 999);
     return evEnd.getTime() < Date.now();
   }
 
-  // Restituisce l'evento con lo stato effettivo aggiornato in tempo reale
   function getEffectiveEvent(ev) {
     if (!ev) return ev;
     if (isEventConcluded(ev)) {
@@ -38,7 +45,6 @@
     return ev;
   }
 
-  // Restituisce gli eventi futuri/in programma ordinati per data crescente (il più vicino per primo)
   function getUpcomingEvents(includeDrafts = false) {
     if (typeof EVENTI_DATA === 'undefined') return [];
     return EVENTI_DATA
@@ -46,23 +52,16 @@
       .sort((a, b) => new Date(a.isoDate || 0) - new Date(b.isoDate || 0));
   }
 
-  // Restituisce i 3 eventi per la Home: prioritari quelli futuri confermati, poi bozze o recenti conclusi
+  // Restituisce i 3 prossimi eventi futuri per la Home (stagione 2027)
   function getHomeEvents() {
-    const confirmedUpcoming = getUpcomingEvents(false);
-    if (confirmedUpcoming.length >= 3) {
-      return confirmedUpcoming.slice(0, 3);
+    const upcomingAll = getUpcomingEvents(true);
+    if (upcomingAll.length >= 3) {
+      return upcomingAll.slice(0, 3);
     }
     const concluded = EVENTI_DATA
       .filter(e => isEventConcluded(e))
       .sort((a, b) => new Date(b.isoDate || 0) - new Date(a.isoDate || 0));
-    if (confirmedUpcoming.length > 0) {
-      return [...confirmedUpcoming, ...concluded].slice(0, 3);
-    }
-    const upcomingWithDrafts = getUpcomingEvents(true);
-    if (upcomingWithDrafts.length >= 3) {
-      return upcomingWithDrafts.slice(0, 3);
-    }
-    return [...upcomingWithDrafts, ...concluded].slice(0, 3);
+    return [...upcomingAll, ...concluded].slice(0, 3);
   }
 
   function createDraftEventCard(ev) {
@@ -92,7 +91,7 @@
             <div class="space-y-2 text-xs border-y border-dashed border-ink/20 py-3.5 tabular-nums">
               <div class="flex items-center justify-between gap-2">
                 <span class="uppercase font-extrabold text-ink/45 tracking-wider">DATA</span>
-                <span class="font-bold text-ink bg-cobalt-light text-cobalt px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
+                <span class="font-bold text-cobalt bg-cobalt-light px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
               </div>
             </div>
           </div>
@@ -110,7 +109,7 @@
     `;
   }
 
-  function createEventCard(evRaw, options = {}) {
+  function createEventCard(evRaw) {
     if (isDraftEvent(evRaw)) {
       return createDraftEventCard(evRaw);
     }
@@ -121,7 +120,6 @@
     const isBookable = ev.status === 'bookable' || ev.status === 'prenotabile';
     const hasCover = Boolean(ev.coverImage);
 
-    // Pulsante Principale
     let primaryBtn = '';
     if (isSoldOut) {
       primaryBtn = `
@@ -145,7 +143,6 @@
         </button>`;
     }
 
-    // Azioni Secondarie
     let bottomActionsHtml = '';
     if (!isPast) {
       bottomActionsHtml = `
@@ -218,7 +215,7 @@
             <div class="space-y-2 text-xs border-y border-dashed border-ink/20 py-3.5 tabular-nums">
               <div class="flex items-center justify-between gap-2">
                 <span class="uppercase font-extrabold text-ink/45 tracking-wider">DATA</span>
-                <span class="font-bold text-ink bg-cobalt-light text-cobalt px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
+                <span class="font-bold text-cobalt bg-cobalt-light px-2.5 py-0.5 rounded-full text-right">${ev.dateDay}</span>
               </div>
               <div class="flex items-center justify-between gap-2">
                 <span class="uppercase font-extrabold text-ink/45 tracking-wider">ORARIO</span>
@@ -246,6 +243,309 @@
       </article>
     `;
   }
+
+  // =========================================================
+  // RENDERING VERO CALENDARIO ANNUALE 2027 (STILE PRO LOCO)
+  // =========================================================
+  function getEventMonthAndDays(ev) {
+    if (!ev || !ev.isoDate) return { month: -1, days: [], isTbd: false };
+    const d = new Date(ev.isoDate);
+    const month = d.getMonth();
+    if (ev.calendarTbd) {
+      return { month, days: [], isTbd: true };
+    }
+    if (Array.isArray(ev.calendarDays) && ev.calendarDays.length > 0) {
+      return { month, days: ev.calendarDays, isTbd: false };
+    }
+    return { month, days: [d.getDate()], isTbd: false };
+  }
+
+  function getMonthHeaderTheme(monthIdx, hasEvents) {
+    if (!hasEvents) {
+      return {
+        headerBg: 'bg-paper-dark text-ink',
+        pillBg: 'bg-white/90 text-ink/60',
+        ringClass: 'border-ink/10'
+      };
+    }
+    const themes = {
+      1: { headerBg: 'bg-cobalt text-white', pillBg: 'bg-sun text-ink', ringClass: 'border-cobalt/25' },
+      4: { headerBg: 'bg-coral text-white', pillBg: 'bg-sun text-ink', ringClass: 'border-coral/25' },
+      5: { headerBg: 'bg-coral text-white', pillBg: 'bg-sun text-ink', ringClass: 'border-coral/25' },
+      6: { headerBg: 'bg-cobalt text-white', pillBg: 'bg-sun text-ink', ringClass: 'border-cobalt/25' },
+      8: { headerBg: 'bg-hill text-white', pillBg: 'bg-ink text-sun', ringClass: 'border-hill/30' },
+      9: { headerBg: 'bg-sun text-ink', pillBg: 'bg-ink text-sun', ringClass: 'border-sun' },
+      10: { headerBg: 'bg-coral text-white', pillBg: 'bg-sun text-ink', ringClass: 'border-coral/25' }
+    };
+    return themes[monthIdx] || {
+      headerBg: 'bg-cobalt text-white',
+      pillBg: 'bg-sun text-ink',
+      ringClass: 'border-cobalt/25'
+    };
+  }
+
+  function renderCalendar2027View(events2027) {
+    const calendarContainer = document.getElementById('calendar-2027-view');
+    if (!calendarContainer) return;
+
+    // Organizza gli eventi 2027 per mese (0..11)
+    const byMonth = Array.from({ length: 12 }, () => []);
+    events2027.forEach(ev => {
+      const info = getEventMonthAndDays(ev);
+      if (info.month >= 0 && info.month <= 11) {
+        byMonth[info.month].push({ ev, ...info });
+      }
+    });
+
+    // Barra salto rapido ai 12 mesi
+    const jumpBarHtml = `
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-ink/10 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-extrabold uppercase tracking-wider">
+            <span class="inline-flex items-center gap-1.5 text-ink">
+              <span class="w-3 h-3 rounded-full bg-hill ring-2 ring-sun"></span> Confermato (clicca per dettagli)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-ink">
+              <span class="w-3 h-3 rounded-full bg-cobalt ring-2 ring-sun"></span> In Programma (bozza)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-ink">
+              <span class="w-3 h-3 rounded-full bg-coral"></span> Data del mese da definire
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="window.toggleCalendar2027OnlyEvents()" class="btn-press min-h-[40px] px-3.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider border transition ${calendar2027OnlyEvents ? 'bg-cobalt text-white border-cobalt shadow-sm' : 'bg-paper text-ink border-ink/15 hover:bg-sun/50'}">
+              ${calendar2027OnlyEvents ? '✓ Solo Mesi con Eventi' : 'Mostra Solo Mesi con Eventi'}
+            </button>
+            <button type="button" onclick="window.setCalendar2027Mode('cards')" class="btn-press min-h-[40px] px-3.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-paper hover:bg-ink hover:text-white text-ink border border-ink/15 transition">
+              Vista Biglietti →
+            </button>
+          </div>
+        </div>
+
+        <!-- Mesi cliccabili GEN..DIC -->
+        <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 pt-2 border-t border-ink/10 tabular-nums">
+          ${MONTH_SHORT_IT.map((abbr, mIdx) => {
+            const count = byMonth[mIdx].length;
+            const hasEv = count > 0;
+            const hasConfirmed = byMonth[mIdx].some(item => !isDraftEvent(item.ev));
+            const dotColor = hasConfirmed ? 'bg-hill' : 'bg-sun';
+            const disabledMonth = calendar2027OnlyEvents && !hasEv;
+            return `
+              <button
+                type="button"
+                ${disabledMonth ? 'disabled' : `onclick="window.jumpToCalendarMonth(${mIdx})"`}
+                class="btn-press min-h-[42px] rounded-xl px-1.5 py-2 flex flex-col items-center justify-center gap-1 text-[11px] font-extrabold uppercase transition ${
+                  hasEv
+                    ? 'bg-cobalt text-white hover:bg-cobalt-dark shadow-sm'
+                    : disabledMonth
+                      ? 'bg-paper/60 text-ink/30 cursor-not-allowed'
+                      : 'bg-paper text-ink/60 hover:bg-paper-dark hover:text-ink'
+                }"
+                title="${MONTH_NAMES_IT[mIdx]} 2027${hasEv ? ` (${count} ${count === 1 ? 'evento' : 'eventi'})` : ''}"
+              >
+                <span>${abbr}</span>
+                <span class="w-1.5 h-1.5 rounded-full ${hasEv ? dotColor : 'bg-transparent'}"></span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    // Costruzione dei 12 fogli mensili (anno 2027)
+    const monthsHtml = [];
+    for (let m = 0; m < 12; m++) {
+      const monthItems = byMonth[m];
+      const hasEvents = monthItems.length > 0;
+      if (calendar2027OnlyEvents && !hasEvents) continue;
+
+      const theme = getMonthHeaderTheme(m, hasEvents);
+      const firstDay = new Date(2027, m, 1);
+      const daysInMonth = new Date(2027, m + 1, 0).getDate();
+      // Settimana italiana: Lunedì = 0 ... Domenica = 6
+      const startOffset = (firstDay.getDay() + 6) % 7;
+
+      // Mappa giorno -> evento/i
+      const dayMap = {};
+      const tbdEvents = [];
+      monthItems.forEach(item => {
+        if (item.isTbd) {
+          tbdEvents.push(item.ev);
+        } else {
+          item.days.forEach(dayNum => {
+            if (!dayMap[dayNum]) dayMap[dayNum] = [];
+            dayMap[dayNum].push(item.ev);
+          });
+        }
+      });
+
+      // Celle vuote iniziali + giorni 1..daysInMonth
+      let cellsHtml = '';
+      for (let pad = 0; pad < startOffset; pad++) {
+        cellsHtml += `<div class="h-9 sm:h-10" aria-hidden="true"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = (startOffset + d - 1) % 7; // 6 = Domenica
+        const evsOnDay = dayMap[d] || [];
+
+        if (evsOnDay.length > 0) {
+          const primaryEv = evsOnDay[0];
+          const isConfirmed = !isDraftEvent(primaryEv);
+          const titleTip = evsOnDay.map(e => e.title).join(' • ');
+          const cellClass = isConfirmed
+            ? 'bg-hill text-white ring-2 ring-sun shadow-md hover:scale-110 cursor-pointer'
+            : 'bg-cobalt text-white ring-2 ring-sun shadow-sm hover:scale-105 cursor-pointer';
+          const clickAttr = isConfirmed
+            ? `onclick="window.openEventDetail('${primaryEv.id}')"`
+            : `onclick="window.showToast('${primaryEv.title.replace(/'/g, "\\'")} — ${primaryEv.dateDay}: programma in arrivo!')"`;
+
+          cellsHtml += `
+            <button
+              type="button"
+              ${clickAttr}
+              title="${titleTip}"
+              aria-label="${d} ${MONTH_NAMES_IT[m]} 2027: ${titleTip}"
+              class="cal-day-hit h-9 sm:h-10 w-full rounded-xl font-extrabold text-xs sm:text-sm tabular-nums flex flex-col items-center justify-center transition ${cellClass}"
+            >
+              <span class="leading-none">${d}</span>
+              <span class="w-1 h-1 rounded-full bg-sun mt-0.5"></span>
+            </button>
+          `;
+        } else {
+          cellsHtml += `
+            <div class="h-9 sm:h-10 w-full rounded-xl text-xs sm:text-sm font-semibold tabular-nums flex items-center justify-center ${dow === 6 ? 'text-coral/75' : 'text-ink/75'}">
+              ${d}
+            </div>
+          `;
+        }
+      }
+
+      // Lista appuntamenti del mese in fondo al foglio
+      let footerEventsHtml = '';
+      if (hasEvents) {
+        footerEventsHtml = `
+          <div class="pt-4 mt-4 border-t border-dashed border-ink/15 space-y-2.5">
+            ${monthItems.map(({ ev, isTbd }) => {
+              const isConfirmed = !isDraftEvent(ev);
+              return `
+                <div class="rounded-2xl p-3.5 border ${isConfirmed ? 'bg-hill-light/70 border-hill/30' : isTbd ? 'bg-coral-light/60 border-coral/30' : 'bg-paper border-ink/10'} space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full tabular-nums mb-1 ${
+                        isConfirmed ? 'bg-hill text-white' : isTbd ? 'bg-coral text-white' : 'bg-sun text-ink'
+                      }">
+                        ${ev.stickerText}
+                      </span>
+                      <h4 class="font-display text-lg sm:text-xl uppercase text-ink leading-tight">
+                        ${ev.title}
+                      </h4>
+                      <p class="text-[11px] font-semibold text-ink/70 mt-0.5 tabular-nums">${ev.dateDay}</p>
+                    </div>
+                    <button type="button" onclick="window.shareEvent('${ev.id}')" class="btn-press p-2 rounded-full bg-white hover:bg-sun text-ink border border-ink/10 shrink-0 transition" title="Condividi ${ev.title}" aria-label="Condividi ${ev.title}">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                    </button>
+                  </div>
+                  ${isConfirmed ? `
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                      <button type="button" onclick="window.openEventDetail('${ev.id}')" class="btn-press flex-1 min-h-[38px] bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-[11px] uppercase tracking-wider px-3.5 py-2 rounded-full transition">
+                        Programma & Locandina →
+                      </button>
+                      ${ev.hasPoster ? `
+                        <button type="button" onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[38px] bg-white hover:bg-sun text-ink font-extrabold text-[11px] uppercase px-3 py-2 rounded-full border border-ink/15 transition" title="Scarica locandina">
+                          ↓ Locandina
+                        </button>` : ''}
+                    </div>
+                  ` : `
+                    <div class="text-[11px] font-bold text-ink/60 flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full ${isTbd ? 'bg-coral' : 'bg-sun-dark'}"></span>
+                      ${isTbd ? 'Data esatta da definire • Programma in arrivo' : 'Bozza 2027 • Orari e programma in arrivo'}
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        footerEventsHtml = `
+          <div class="pt-3 mt-3 border-t border-dashed border-ink/10 text-center">
+            <span class="text-[11px] font-semibold text-ink/45">Nessun evento ancora in programma</span>
+          </div>
+        `;
+      }
+
+      const monthBadgeText = hasEvents
+        ? `${monthItems.length} ${monthItems.length === 1 ? 'Appuntamento' : 'Appuntamenti'}`
+        : '2027';
+
+      monthsHtml.push(`
+        <article id="cal-month-2027-${m}" class="cal-month-sheet scroll-mt-24 bg-white rounded-3xl border-2 ${theme.ringClass} shadow-md overflow-hidden flex flex-col justify-between transition-transform duration-200 ${hasEvents ? 'hover:-translate-y-1' : 'opacity-90'}">
+          <div>
+            <!-- Testata foglio calendario con fori spirale -->
+            <div class="${theme.headerBg} px-5 pt-3.5 pb-4">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-paper/90 border border-black/15"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-paper/90 border border-black/15"></span>
+                </div>
+                <span class="${theme.pillBg} text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full tabular-nums">
+                  ${monthBadgeText}
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-display text-3xl uppercase tracking-wide leading-none">${MONTH_NAMES_IT[m]}</h3>
+                <span class="font-mono text-xs font-bold opacity-75 tabular-nums">2027</span>
+              </div>
+            </div>
+
+            <!-- Griglia giorni reale 2027 -->
+            <div class="p-4 sm:p-5">
+              <div class="grid grid-cols-7 gap-1 text-center mb-2 pb-2 border-b border-ink/10">
+                ${WEEKDAYS_IT.map((wd, idx) => `
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider ${idx === 6 ? 'text-coral' : 'text-ink/45'}">${wd}</span>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-7 gap-1">
+                ${cellsHtml}
+              </div>
+
+              ${footerEventsHtml}
+            </div>
+          </div>
+        </article>
+      `);
+    }
+
+    calendarContainer.innerHTML = `
+      <div class="space-y-6">
+        ${jumpBarHtml}
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
+          ${monthsHtml.join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  window.setCalendar2027Mode = function (mode) {
+    calendar2027Mode = mode === 'cards' ? 'cards' : 'calendar';
+    window.filterEvents('2027');
+  };
+
+  window.toggleCalendar2027OnlyEvents = function () {
+    calendar2027OnlyEvents = !calendar2027OnlyEvents;
+    window.filterEvents('2027');
+  };
+
+  window.jumpToCalendarMonth = function (monthIndex) {
+    const el = document.getElementById(`cal-month-2027-${monthIndex}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('ring-4', 'ring-sun');
+      setTimeout(() => el.classList.remove('ring-4', 'ring-sun'), 1400);
+    }
+  };
 
   window.openEventDetail = function (eventId) {
     if (typeof EVENTI_DATA === 'undefined') return;
@@ -301,7 +601,6 @@
         </div>`;
     }
 
-    // Contatti specifici della locandina
     if (ev.contacts) {
       const contactTel = ev.contactPhone || '393480816395';
       bodyHtml += `
@@ -451,7 +750,7 @@
     if (!isPast && heroEv.isoDate) {
       countdownElHtml = `
         <div id="hero-countdown" class="bg-ink/75 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-sun tabular-nums shadow">
-          Countdown: --g --h --m --s
+          Tra --g --h --m --s
         </div>`;
     } else {
       countdownElHtml = `
@@ -476,7 +775,7 @@
 
     heroCard.innerHTML = `
       <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
-        <span class="${ev.stickerBg || 'bg-[#DC2626] text-white'} text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider shadow">
+        <span class="${ev.stickerBg || 'bg-sun text-ink'} text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full tracking-wider shadow">
           ${ev.badge}
         </span>
         ${countdownElHtml}
@@ -510,7 +809,7 @@
         ${primaryBtn}
         ${!isDraft ? `
           <button onclick="window.openEventDetail('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wide px-5 py-3 rounded-full transition">
-            Programma & Menù
+            Programma & Dettagli
           </button>` : ''}
         ${ev.hasPoster ? `
           <button onclick="window.downloadPoster('${ev.id}')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-sun hover:bg-sun-dark text-ink font-extrabold text-xs uppercase tracking-wide px-4 py-3 rounded-full transition" title="Scarica Locandina Ufficiale">
@@ -528,7 +827,7 @@
     }
   }
 
-  // Rendering dei 3 album fotografici più recenti nella Home page (senza card Menù & Cucina)
+  // Rendering dei 3 album fotografici più recenti nella Home page (con anteprima foto + gradienti vivaci)
   function renderHomePhotoAlbums() {
     const container = document.getElementById('home-photo-albums-grid');
     if (!container) return;
@@ -542,14 +841,32 @@
     top3.forEach((album, idx) => {
       const rotClass = idx % 2 === 0 ? 'rotate-2' : '-rotate-2';
       const count = album.totale || (album.foto ? album.foto.length : 0);
+      const coverThumb = album.copertinaId
+        ? `https://lh3.googleusercontent.com/d/${album.copertinaId}=w800`
+        : '';
+      const fallbackThumb = album.copertinaId
+        ? `https://drive.google.com/thumbnail?id=${album.copertinaId}&sz=w800`
+        : '';
+
       html += `
-        <a href="foto.html?album=${album.id}" class="btn-press group text-left rounded-3xl p-6 bg-gradient-to-br ${album.gradient || 'from-[#6B2A14] to-coral'} text-white flex flex-col justify-between min-h-[190px] shadow-md hover:-translate-y-1 transition">
-          <span class="sticker-badge ${rotClass} self-start bg-sun text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">
+        <a href="foto.html?album=${album.id}" class="btn-press group relative overflow-hidden text-left rounded-3xl p-6 bg-gradient-to-br ${album.gradient || 'from-[#6B2A14] to-coral'} text-white flex flex-col justify-between min-h-[215px] shadow-md hover:-translate-y-1 transition">
+          ${coverThumb ? `
+            <img
+              src="${coverThumb}"
+              alt="${album.titolo}"
+              loading="lazy"
+              decoding="async"
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackThumb}';}else{this.style.display='none';}"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-50 group-hover:scale-105 group-hover:opacity-65 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/15 pointer-events-none"></div>
+          ` : ''}
+          <span class="relative z-10 sticker-badge ${rotClass} self-start bg-sun text-ink text-[10px] font-extrabold uppercase px-3 py-1 rounded-full tabular-nums">
             ${count} Fotografie
           </span>
-          <div>
-            <h3 class="font-display text-2xl uppercase tabular-nums">${album.titolo}</h3>
-            <p class="text-xs text-white/90 mt-1">Guarda le foto →</p>
+          <div class="relative z-10">
+            <h3 class="font-display text-2xl sm:text-3xl uppercase tabular-nums drop-shadow">${album.titolo}</h3>
+            <p class="text-xs text-white/95 font-bold mt-1">Guarda le foto →</p>
           </div>
         </a>
       `;
@@ -568,17 +885,17 @@
         <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-sun shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
           <div class="space-y-1.5">
             <span class="inline-block bg-sun text-ink text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-              Novità • Bozza 2027
+              Novità • Calendario 2027
             </span>
             <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink leading-none">
-              Calendario Eventi 2027
+              Sfoglia il Calendario Annuale 2027
             </h2>
             <p class="text-xs sm:text-sm text-ink/75 leading-relaxed max-w-2xl">
-              È uscita la prima bozza del programma 2027 con le date degli appuntamenti. <strong>Potrebbero aggiungersi altri eventi</strong>; dettagli, orari e programmi verranno resi noti prossimamente.
+              Consulta mese per mese tutte le date già fissate per il 2027. <strong>Potrebbero aggiungersi altri eventi</strong>; dettagli, orari e programmi verranno aggiornati man mano.
             </p>
           </div>
           <button onclick="window.filterEvents('2027')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-5 py-3.5 rounded-full shadow transition shrink-0 self-start sm:self-center">
-            Scopri il Programma 2027 →
+            Apri Calendario 2027 →
           </button>
         </div>
       `;
@@ -588,18 +905,45 @@
         <div class="bg-sun-light rounded-3xl p-5 sm:p-6 border-2 border-sun shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
           <div class="space-y-1.5">
             <span class="inline-block bg-ink text-sun text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-              Bozza Programma • Stagione 2027
+              Calendario Ufficiale • Bozza 2027
             </span>
             <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink leading-none">
-              Prime Date in Calendario 2027
+              Calendario Eventi 2027 (Mese per Mese)
             </h2>
             <p class="text-xs sm:text-sm text-ink/85 leading-relaxed max-w-2xl">
-              *Calendario provvisorio: <strong>potrebbero aggiungersi altri eventi</strong> (tra cui la corsa podistica, con data ancora da definire). Al momento sono riportati solo titolo e data: descrizioni, orari e programmi verranno resi noti prossimamente.
+              *Calendario provvisorio: <strong>potrebbero aggiungersi altri eventi</strong> (tra cui la corsa podistica, con data ancora da definire). Clicca sui giorni evidenziati o sugli eventi confermati per vedere locandine e programmi.
             </p>
           </div>
-          <button onclick="window.filterEvents('upcoming')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-white hover:bg-ink hover:text-white text-ink font-extrabold text-xs uppercase tracking-wider px-4 py-3 rounded-full border border-ink/15 shadow-sm transition shrink-0 self-start sm:self-center">
-            ← Prossimi Appuntamenti
-          </button>
+          <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+            ${calendar2027Mode === 'cards' ? `
+              <button onclick="window.setCalendar2027Mode('calendar')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs uppercase tracking-wider px-4 py-3 rounded-full shadow-sm transition">
+                📅 Torna al Calendario
+              </button>
+            ` : ''}
+            <button onclick="window.filterEvents('upcoming')" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-white hover:bg-ink hover:text-white text-ink font-extrabold text-xs uppercase tracking-wider px-4 py-3 rounded-full border border-ink/15 shadow-sm transition">
+              ← Prossimi Appuntamenti
+            </button>
+          </div>
+        </div>
+      `;
+    } else if (filterKey === '2026') {
+      bannerEl.classList.remove('hidden');
+      bannerEl.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-ink/15 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-ink text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Memoria Storica • Stagione Conclusa
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink leading-none">
+              Archivio Eventi 2026
+            </h2>
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed max-w-2xl">
+              Tutte le manifestazioni, sagre e gite vissute insieme nel 2026: apri le locandine d'archivio o sfoglia le fotografie delle serate.
+            </p>
+          </div>
+          <a href="foto.html" class="btn-press min-h-[44px] inline-flex items-center justify-center gap-2 bg-coral hover:bg-coral-dark text-white font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-full shadow-sm transition shrink-0 self-start sm:self-center">
+            Sfoglia le Foto 2026 →
+          </a>
         </div>
       `;
     } else {
@@ -623,6 +967,10 @@
 
     renderFilterBanner(filterKey);
 
+    const cardsWrapper = document.getElementById('events-cards-wrapper');
+    const calendarView = document.getElementById('calendar-2027-view');
+    const allGrid = document.getElementById('all-events-grid');
+
     let filtered = EVENTI_DATA;
     if (filterKey === 'upcoming') {
       const confirmed = getUpcomingEvents(false);
@@ -632,9 +980,13 @@
         .filter(e => e.year === '2027')
         .sort((a, b) => new Date(a.isoDate || 0) - new Date(b.isoDate || 0));
     } else if (filterKey === '2026') {
-      filtered = EVENTI_DATA.filter(e => e.year === '2026');
+      filtered = EVENTI_DATA
+        .filter(e => e.year === '2026')
+        .sort((a, b) => new Date(b.isoDate || 0) - new Date(a.isoDate || 0));
     } else if (filterKey === '2025') {
-      filtered = EVENTI_DATA.filter(e => e.year === '2025');
+      filtered = EVENTI_DATA
+        .filter(e => e.year === '2025')
+        .sort((a, b) => new Date(b.isoDate || 0) - new Date(a.isoDate || 0));
     } else if (filterKey === 'tutti') {
       const upcomingAll = EVENTI_DATA
         .filter(e => !isEventConcluded(e))
@@ -645,7 +997,16 @@
       filtered = [...upcomingAll, ...concludedAll];
     }
 
-    const allGrid = document.getElementById('all-events-grid');
+    // Se siamo su Calendario 2027 in modalità calendario, mostra il vero calendario 12 mesi
+    if (filterKey === '2027' && calendar2027Mode === 'calendar' && calendarView) {
+      if (cardsWrapper) cardsWrapper.classList.add('hidden');
+      calendarView.classList.remove('hidden');
+      renderCalendar2027View(filtered);
+      return;
+    }
+
+    if (calendarView) calendarView.classList.add('hidden');
+    if (cardsWrapper) cardsWrapper.classList.remove('hidden');
     if (allGrid) {
       allGrid.innerHTML = filtered.map(ev => createEventCard(ev)).join('');
     }
@@ -654,19 +1015,15 @@
   document.addEventListener('DOMContentLoaded', function () {
     if (typeof EVENTI_DATA === 'undefined') return;
 
-    // Sezione Home: Evento in Primo Piano (Hero dinamica)
     renderHeroUpcomingEvent();
 
-    // Sezione Home: Primi 3 eventi più recenti/imminenti dalla data odierna
     const homeGrid = document.getElementById('home-events-grid');
     if (homeGrid) {
       homeGrid.innerHTML = getHomeEvents().map(ev => createEventCard(ev)).join('');
     }
 
-    // Sezione Home: I 3 album fotografici più recenti
     renderHomePhotoAlbums();
 
-    // Sezione Completa: Calendario Eventi (prima schermata predefinita: Prossimi Appuntamenti)
     const allGrid = document.getElementById('all-events-grid');
     const urlParams = new URLSearchParams(window.location.search);
     const paramFilter = urlParams.get('filtro');
@@ -683,7 +1040,6 @@
       window.filterEvents(initialFilter);
     }
 
-    // Apertura da hash dell'URL
     if (hash && EVENTI_DATA.some(e => e.id === hash && !isDraftEvent(e))) {
       setTimeout(() => window.openEventDetail(hash), 150);
     }

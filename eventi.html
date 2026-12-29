@@ -48,7 +48,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20261228-2" />
+  <link rel="stylesheet" href="css/style.css?v=20261229-cal27" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -103,11 +103,11 @@
           Prossimi Appuntamenti
         </button>
         <button onclick="window.filterEvents('2027')" data-filter="2027" class="filter-btn btn-press min-h-[44px] bg-white text-ink border border-ink/15 text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition inline-flex items-center gap-1.5">
-          <span>Calendario 2027</span>
+          <span>📅 Calendario 2027</span>
           <span class="bg-sun text-ink text-[10px] font-extrabold px-2 py-0.5 rounded-full">Bozza</span>
         </button>
         <button onclick="window.filterEvents('2026')" data-filter="2026" class="filter-btn btn-press min-h-[44px] bg-white text-ink border border-ink/15 text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
-          Stagione 2026
+          Archivio 2026
         </button>
         <button onclick="window.filterEvents('2025')" data-filter="2025" class="filter-btn btn-press min-h-[44px] bg-white text-ink border border-ink/15 text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-full transition">
           Archivio 2025
@@ -120,8 +120,11 @@
       <!-- Banner Contestuale (Prossimi Appuntamenti -> Bozza 2027 / Nota Bozza 2027) -->
       <div id="events-filter-banner" class="hidden"></div>
 
-      <!-- Griglia Eventi Completa -->
-      <div class="bg-cobalt rounded-[2rem] p-5 sm:p-8">
+      <!-- Vista Calendario Annuale 2027 (12 mesi reali in stile Pro Loco) -->
+      <div id="calendar-2027-view" class="hidden"></div>
+
+      <!-- Griglia Eventi Completa (Biglietti) -->
+      <div id="events-cards-wrapper" class="bg-cobalt rounded-[2rem] p-5 sm:p-8">
         <div id="all-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 pb-3"></div>
       </div>
     </div>
@@ -157,8 +160,8 @@
   <footer id="site-footer"></footer>
 
   <!-- SCRIPT MODULARI -->
-  <script src="js/layout.js?v=20261228-2"></script>
-  <script src="data/eventi.js?v=20261228-2"></script>
-  <script src="js/events.js?v=20261228-2"></script>
+  <script src="js/layout.js?v=20261229-cal27"></script>
+  <script src="data/eventi.js?v=20261229-cal27"></script>
+  <script src="js/events.js?v=20261229-cal27"></script>
 </body>
 </html>

@@ -42,13 +42,14 @@
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Anton"', 'sans-serif']
+            display: ['"Anton"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
           }
         }
       }
     };
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20261228-2" />
+  <link rel="stylesheet" href="css/style.css?v=20261229-deck" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -84,8 +85,8 @@
             <h1 class="font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">
               ARCHIVIO FOTO & VIDEO
             </h1>
-            <p class="text-sm sm:text-base text-white/90 max-w-2xl mt-3 leading-relaxed">
-              Esplora tutti i momenti più belli e le feste di Cavaglio d'Agogna: sfoglia le fotografie degli eventi, visualizza gli scatti a schermo intero e conserva i ricordi delle manifestazioni del paese.
+            <p class="text-sm sm:text-base text-white/95 max-w-2xl mt-3 leading-relaxed">
+              Esplora tutti i momenti più belli e le feste di Cavaglio d'Agogna: scorri il mazzo degli album fotografici, scegli il pacchetto che preferisci e sfoglia gli scatti a schermo intero.
             </p>
           </div>
           <button onclick="window.sharePage('Archivio Foto & Video – Pro Loco Cavaglio d\'Agogna')" class="btn-press min-h-[44px] inline-flex items-center gap-2 bg-white hover:bg-sun text-ink text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-3 rounded-full shadow transition self-start md:self-auto shrink-0">
@@ -96,45 +97,64 @@
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12 sm:space-y-14">
-      <!-- SELEZIONE ALBUM A SCORRIMENTO ORIZZONTALE CON FRECCE & SWIPE -->
-      <div class="space-y-5 pb-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ink/10 pb-4">
+      <!-- SELEZIONE ALBUM A MAZZO DI CARTE INTERATTIVO (ZERO BARRA DI SCORRIMENTO) -->
+      <section aria-label="Scegli un album fotografico" class="bg-white rounded-[2rem] border border-ink/10 shadow-sm p-5 sm:p-8 lg:p-10 space-y-7 overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ink/10 pb-5">
           <div>
-            <div class="flex items-center gap-2 mb-1.5">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
               <span id="latest-album-indicator" class="inline-block bg-sun text-ink text-[11px] font-extrabold uppercase px-3 py-1 rounded-full shadow-sm">
                 Caricamento album...
               </span>
+              <span id="deck-counter-badge" class="inline-block bg-cobalt-light text-cobalt text-[11px] font-extrabold uppercase px-3 py-1 rounded-full tabular-nums">
+                Album 1 di 3
+              </span>
             </div>
-            <h2 class="font-display text-3xl sm:text-4xl uppercase text-ink">
-              Sfoglia gli Album Fotografici
+            <h2 class="font-display text-3xl sm:text-4xl uppercase text-ink leading-none">
+              Scegli il Pacchetto Foto
             </h2>
+            <p class="text-xs sm:text-sm text-ink/70 mt-1.5">
+              Trascina la carta a destra o sinistra, tocca una carta dietro oppure usa le frecce per cambiare album.
+            </p>
           </div>
 
-          <!-- Frecce di scorrimento laterale -->
-          <div class="flex items-center gap-2.5 self-start sm:self-auto">
-            <span class="text-xs text-ink/50 font-bold hidden sm:inline mr-1">Scorri album:</span>
-            <button onclick="window.scrollAlbumCarousel(-1)" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 rounded-full bg-white hover:bg-ink hover:text-white text-ink border border-ink/15 shadow-sm transition" title="Scorri a sinistra" aria-label="Scorri album a sinistra">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+          <!-- Frecce di cambio carta (sempre chiare e raggiungibili) -->
+          <div class="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+            <button onclick="window.stepAlbumDeck(-1)" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-paper hover:bg-ink hover:text-white text-ink border border-ink/15 font-extrabold text-xs uppercase tracking-wider shadow-sm transition" aria-label="Album precedente">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+              <span class="hidden sm:inline">Prec.</span>
             </button>
-            <button onclick="window.scrollAlbumCarousel(1)" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 rounded-full bg-white hover:bg-ink hover:text-white text-ink border border-ink/15 shadow-sm transition" title="Scorri a destra" aria-label="Scorri album a destra">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            <button onclick="window.stepAlbumDeck(1)" class="btn-press min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-cobalt hover:bg-cobalt-dark text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition" aria-label="Album successivo">
+              <span class="hidden sm:inline">Succ.</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
         </div>
 
-        <!-- Traccia orizzontale a scorrimento (popolata da js/foto.js) -->
-        <div id="album-carousel" class="album-carousel">
-          <!-- Popolato dinamicamente -->
+        <!-- Stage 3D Mazzo di Carte (popolato da js/foto.js) -->
+        <div class="relative py-2 sm:py-4">
+          <div id="album-deck" class="album-deck-stage" role="region" aria-roledescription="mazzo di carte album" aria-label="Mazzo degli album fotografici">
+            <!-- Popolato dinamicamente da js/foto.js -->
+          </div>
         </div>
-      </div>
+
+        <!-- Pillole Rapide di Selezione Diretta Sotto il Mazzo -->
+        <div class="pt-2 space-y-3">
+          <div id="album-deck-pills" class="flex flex-wrap items-center justify-center gap-2">
+            <!-- Popolato dinamicamente da js/foto.js -->
+          </div>
+          <p class="text-center text-[11px] font-semibold text-ink/55">
+            ↔ Scorri le carte con il dito o tocca un titolo qui sopra · Tocca la carta in primo piano per andare subito alle fotografie ↓
+          </p>
+        </div>
+      </section>
 
       <!-- SEZIONE GALLERIA ATTIVA & FOTOGRAFIE -->
-      <div id="active-album-section" class="space-y-6 pt-8 sm:pt-10 border-t border-ink/15 scroll-mt-24">
+      <div id="active-album-section" class="space-y-6 pt-4 scroll-mt-24">
         <!-- FILTRI SERATE DEDICATI PER CAVAGLIO SOTTO LE STELLE -->
-        <div id="stelle-subfilters" class="hidden bg-paper rounded-3xl p-5 border border-ink/10 space-y-3">
-          <div class="flex items-center justify-between gap-2">
+        <div id="stelle-subfilters" class="hidden bg-white rounded-3xl p-5 border border-ink/10 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold uppercase text-cobalt tracking-wider">Filtra per Serata • Cavaglio sotto le Stelle</span>
-            <span class="text-xs text-ink/50 tabular-nums">789 scatti complessivi</span>
+            <span class="text-xs text-ink/55 font-bold tabular-nums">789 scatti complessivi</span>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 tabular-nums">
             <button onclick="window.filterStelleSerata('tutte')" data-sub="tutte" class="subfilter-btn btn-press min-h-[44px] bg-ink text-white text-xs font-extrabold uppercase px-4 py-2 rounded-full transition">
@@ -162,7 +182,7 @@
             <h2 id="active-album-title" class="font-display text-3xl sm:text-4xl uppercase text-ink leading-tight">Titolo Album</h2>
             <p id="active-album-desc" class="text-xs sm:text-sm text-ink/70 max-w-xl">Descrizione dell'album selezionato.</p>
           </div>
-          <span id="photo-counter-status" class="inline-block bg-paper px-3.5 py-1.5 rounded-full text-xs font-bold text-ink/70 tabular-nums self-start sm:self-auto shrink-0">Visualizzate 0 foto</span>
+          <span id="photo-counter-status" class="inline-block bg-white border border-ink/10 px-3.5 py-1.5 rounded-full text-xs font-bold text-ink/75 tabular-nums self-start sm:self-auto shrink-0">Visualizzate 0 foto</span>
         </div>
 
         <!-- GRIGLIA FOTOGRAFICA -->
@@ -179,7 +199,7 @@
       </div>
 
       <!-- NOTA PRIVACY PUBBLICAZIONE FOTO (EMAIL, NO WHATSAPP) -->
-      <div class="bg-paper rounded-2xl p-4 sm:p-5 border border-ink/10 text-xs text-ink/75 leading-relaxed">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/10 text-xs text-ink/75 leading-relaxed">
         <strong>Informativa sulla pubblicazione delle fotografie:</strong> Le immagini pubblicate ritraggono manifestazioni ed eventi pubblici organizzati a Cavaglio d'Agogna (art. 97 L. 633/1941) a scopo di documentazione storico-culturale. Qualora un interessato (o il genitore/tutore per i minori) desiderasse richiedere la rimozione immediata di uno scatto dall'archivio, può scrivere all'indirizzo email: <a href="mailto:proloco.cavaglio@gmail.com" class="underline font-bold text-cobalt">proloco.cavaglio@gmail.com</a> indicando il nome del file.
       </div>
 
@@ -223,22 +243,19 @@
 
     <!-- Area Immagine con Frecce -->
     <div class="relative flex-grow flex items-center justify-center min-h-0 my-3">
-      <!-- Freccia Precedente -->
       <button onclick="window.prevLightboxPhoto()" class="btn-press absolute left-2 sm:left-4 z-10 p-3 sm:p-4 rounded-full bg-black/50 hover:bg-white hover:text-ink text-white transition backdrop-blur-sm" aria-label="Foto precedente (Freccia Sinistra)">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
       </button>
 
-      <!-- Immagine Ingrandita -->
       <img id="lightbox-img" src="" alt="Fotografia ingrandita" class="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl transition-all duration-150" />
 
-      <!-- Freccia Successiva -->
       <button onclick="window.nextLightboxPhoto()" class="btn-press absolute right-2 sm:right-4 z-10 p-3 sm:p-4 rounded-full bg-black/50 hover:bg-white hover:text-ink text-white transition backdrop-blur-sm" aria-label="Foto successiva (Freccia Destra)">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
 
     <!-- Didascalia Bottom & Suggerimento Navigazione -->
-    <div class="text-center text-[11px] text-white/50 border-t border-white/10 pt-2.5">
+    <div class="text-center text-[11px] text-white/55 border-t border-white/10 pt-2.5">
       <span>Suggerimento: usa le frecce della tastiera ← → o scorri con il dito sullo schermo per sfogliare le fotografie. Premi ESC per uscire.</span>
     </div>
   </div>
@@ -247,8 +264,8 @@
   <footer id="site-footer"></footer>
 
   <!-- SCRIPT MODULARI -->
-  <script src="js/layout.js?v=20261228-2"></script>
-  <script src="data/foto.js?v=20261228-2"></script>
-  <script src="js/foto.js?v=20261228-2"></script>
+  <script src="js/layout.js?v=20261229-deck"></script>
+  <script src="data/foto.js?v=20261229-deck"></script>
+  <script src="js/foto.js?v=20261229-deck"></script>
 </body>
 </html>
